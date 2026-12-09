@@ -1,5 +1,7 @@
 """Single-Phase Liquid Cooling Technical Handbook — Streamlit wrapper.
 
+Author: Bimal Subedi, PhD (bimal@naver.com, linkedin.com/in/npbimal)
+
 The handbook is one self-contained HTML document (handbook.html). This app
 serves it full-screen inside Streamlit and fixes in-page links, which would
 otherwise reload the app inside the embedded frame.
@@ -51,11 +53,15 @@ document.addEventListener('click', function (e) {
 </script>
 """
 
+HANDBOOK = Path(__file__).with_name("handbook.html")
+
 
 @st.cache_data(show_spinner=False)
-def load_handbook() -> str:
-    html = Path(__file__).with_name("handbook.html").read_text(encoding="utf-8")
+def load_handbook(mtime: float, size: int) -> str:
+    """Read the handbook; the file's time and size key the cache, so a new handbook.html is picked up."""
+    html = HANDBOOK.read_text(encoding="utf-8")
     return html.replace("</body>", LINK_FIX + "</body>", 1) if "</body>" in html else html + LINK_FIX
 
 
-components.html(load_handbook(), height=900, scrolling=True)
+_stat = HANDBOOK.stat()
+components.html(load_handbook(_stat.st_mtime, _stat.st_size), height=900, scrolling=True)
