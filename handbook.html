@@ -660,7 +660,7 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 .totop{background:var(--ink)!important;color:var(--surface)!important;border-radius:4px!important;font-family:var(--f-mono)}
 .lvl{background:transparent}
 @media (max-width:900px){:root{--hh:64px}.tbin{padding:10px 14px;gap:8px;align-items:flex-start}.tbt{font-size:15px}.tbt small{font-size:9.5px}.docmeta{font-size:9.5px}.docmeta div{padding:3px 8px}.docmeta span{font-size:8.5px}.shell{padding:14px 12px 60px}.rail{top:auto}}
-@media (max-width:560px){.docmeta div:not(:first-child){display:none}}
+@media (max-width:560px){.docmeta div:not(:last-child){display:none}}
 
 /* r20: equations one relation per line, labelled legend */
 .eq mjx-container[display="true"]{margin:.45em 0!important}
@@ -674,10 +674,11 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
   <div class="tbin">
     <h1 class="tbt"><small>SINGLE-PHASE COOLING TECHNICAL HANDBOOK</small>Single-Phase Liquid Cooling Technical Handbook for Data Centers</h1>
     <div class="docmeta">
-      <div><span>REV</span>r20</div>
+      <div><span>REV</span>r01</div>
       <div><span>DATE</span>2026-12</div>
       <div><span>SCOPE</span>Cold plate · micro-channel · immersion</div>
       <div><span>STATUS</span>Reference edition · literature to Dec 2026</div>
+      <div><span>© 2026 AUTHOR</span>Bimal Subedi, PhD · bimal@naver.com · <a href="https://www.linkedin.com/in/npbimal/" target="_blank" rel="noopener" style="color:inherit">LinkedIn</a></div>
     </div>
   </div>
 </header>
@@ -712,20 +713,21 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
     <div><span class="tag">Audience and use</span><p>Graduate teaching, research orientation and preliminary engineering design. Models are first-order and labeled with their assumptions; the cold plate model is checked against Tuckerman &amp; Pease (1981) in chapter 5.2.</p></div>
     <div><span class="tag">Conventions</span><p>SI units, Darcy friction factor, properties at bulk mean temperature. Equations, figures and tables are numbered by chapter. Symbols are defined where used and collected in chapter 11.1.</p></div>
     <div><span class="tag">Editorial standard</span><p>Facts are taken from cited primary sources, standards or vendor documents. Values compiled from secondary sources, and claims not yet checked against the original paper, are flagged in their captions.</p></div>
-    <div><span class="tag">How to cite</span><p><i>Single-Phase Liquid Cooling Handbook for Data Centers</i>, revision 2026-12. For any correlation or data used, cite the primary source in the bibliography (chapter 10.4).</p></div>
+    <div><span class="tag">How to cite</span><p>B. Subedi, <i>Single-Phase Liquid Cooling Technical Handbook for Data Centers</i>, revision r01, December 2026. For any correlation or data used, cite the primary source in the bibliography (chapter 10.4).</p></div>
   </div>
   <details class="revs"><summary>Revision history</summary>
     <ul class="tight">
-      <li><b>2026-12 (r20)</b> Equations set one relation per line with a labelled symbols block; new content and figures in 1.5 (comparison in numbers, project-fit table), 2.8 (Martin jet correlation, jet configurations), 2.13 (ride-through), 6.10 (rear-door sizing), 7.3 (chiller-free limits), 7.4 (temperature match).</li>
-      <li><b>2026-12 (r19)</b> Fifteen new figures and flowcharts (CFD gates, compatibility matrix, fabrication route, test loop, filtration scale, temperature stack-up, maintenance cadence, review gates, leak defense, resistance budget, series vs parallel, ASHRAE classes, pressure budget); 2026 research and OCP updates.</li>
-      <li><b>2026-12 (r18)</b> Engineering-drawing edition: title-block header, instrument-tag numbering, chapter sheets, design-perspective and caution callouts, IBM Plex type.</li>
-      <li><b>2026-12 (r17)</b> Colour edition: a hue for each part, gradient cover, part banners, card layout, Plus Jakarta Sans and Inter type.</li>
-      <li><b>2026-12 (r16)</b> Typographic cleanup: one label style in sentence case, open ruled figures, academic tables, consistent axis numbers, reading tools moved to the sidebar.</li>
-      <li><b>2026-12 (r15)</b> Redesigned layout: chapter openers with level, reading time and section list; part openers; an “On this page” rail; serif reading text.</li>
-      <li><b>2026-12 (r14)</b> Controls tuning, energy metrics as equations, micro-scale uncertainty, heat-load uncertainty, TIM effective-medium models, trend-based maintenance and availability; 2026 platform and OCP updates.</li>
-      <li><b>2026-12 (r13)</b> Eleven explanatory diagrams, part self-checks, tick lists, quick-reference card (11.5), unit converter, accessibility controls.</li>
-      <li><b>2026-12 (r12)</b> Manifold micro-channel review content placed across chapters 2.3, 2.14–2.16, 4.4, 5.5–5.12, 7.6 and 10.2.</li>
-      <li><b>2026-11 (r11)</b> Component manufacturing and machining parameters (5.11).</li>
+      <li><b>r01 (2026-12)</b> First public edition, by Bimal Subedi, PhD. The development drafts below led to it.</li>
+      <li><b>Draft 20 (2026-12)</b> Equations set one relation per line with a labelled symbols block; new content and figures in 1.5 (comparison in numbers, project-fit table), 2.8 (Martin jet correlation, jet configurations), 2.13 (ride-through), 6.10 (rear-door sizing), 7.3 (chiller-free limits), 7.4 (temperature match).</li>
+      <li><b>Draft 19 (2026-12)</b> Fifteen new figures and flowcharts (CFD gates, compatibility matrix, fabrication route, test loop, filtration scale, temperature stack-up, maintenance cadence, review gates, leak defense, resistance budget, series vs parallel, ASHRAE classes, pressure budget); 2026 research and OCP updates.</li>
+      <li><b>Draft 18 (2026-12)</b> Engineering-drawing edition: title-block header, instrument-tag numbering, chapter sheets, design-perspective and caution callouts, IBM Plex type.</li>
+      <li><b>Draft 17 (2026-12)</b> Colour edition: a hue for each part, gradient cover, part banners, card layout, Plus Jakarta Sans and Inter type.</li>
+      <li><b>Draft 16 (2026-12)</b> Typographic cleanup: one label style in sentence case, open ruled figures, academic tables, consistent axis numbers, reading tools moved to the sidebar.</li>
+      <li><b>Draft 15 (2026-12)</b> Redesigned layout: chapter openers with level, reading time and section list; part openers; an “On this page” rail; serif reading text.</li>
+      <li><b>Draft 14 (2026-12)</b> Controls tuning, energy metrics as equations, micro-scale uncertainty, heat-load uncertainty, TIM effective-medium models, trend-based maintenance and availability; 2026 platform and OCP updates.</li>
+      <li><b>Draft 13 (2026-12)</b> Eleven explanatory diagrams, part self-checks, tick lists, quick-reference card (11.5), unit converter, accessibility controls.</li>
+      <li><b>Draft 12 (2026-12)</b> Manifold micro-channel review content placed across chapters 2.3, 2.14–2.16, 4.4, 5.5–5.12, 7.6 and 10.2.</li>
+      <li><b>Draft 11 (2026-11)</b> Component manufacturing and machining parameters (5.11).</li>
     </ul>
   </details>
 </div>
@@ -6137,7 +6139,7 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 </section>
 
 
-<footer>Engineering reference for design and education. Property values, ranges and correlations are approximate and representative. Final designs should use manufacturer data, current ASHRAE and OCP publications, and review by a qualified engineer.</footer>
+<footer>© 2026 Bimal Subedi, PhD · bimal@naver.com · linkedin.com/in/npbimal. Engineering reference for design and education. Property values, ranges and correlations are approximate and representative. Final designs should use manufacturer data, current ASHRAE and OCP publications, and review by a qualified engineer.</footer>
 </main>
 <aside class="otp" aria-label="On this page"><div class="otp-in"><div class="otp-h">On this page</div><div class="otp-t" id="otpT"></div><ol id="otpL"></ol><a href="#contents" class="otp-c">Contents</a></div></aside>
 </div>
