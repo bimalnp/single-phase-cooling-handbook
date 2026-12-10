@@ -212,6 +212,14 @@ a.btnlink:hover{border-color:var(--accent)}
 .conv select,.conv input{font:inherit;font-size:.92rem;padding:5px 8px;border-radius:6px;border:1px solid var(--rule);background:var(--bg);color:var(--ink);max-width:100%}
 .conv input{width:9em}
 .cvx{padding-bottom:6px;color:var(--muted)}
+.anflow{animation:anflow linear infinite}@keyframes anflow{to{stroke-dashoffset:-36}}
+figure.anim.paused .anflow{animation-play-state:paused}
+figure.anim .plot{position:relative}
+.anctl{display:flex;justify-content:flex-end;margin-top:6px}
+.anbtn{font:500 12px/1 var(--f-mono);letter-spacing:.04em;text-transform:uppercase;color:var(--accent);background:transparent;border:1px solid var(--rule);border-radius:3px;padding:7px 10px;cursor:pointer}
+.anbtn:hover{border-color:var(--accent)}.anbtn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+p.howto{margin:12px 0 0;padding:8px 0 8px 12px;border-left:3px solid var(--accent);font-size:.95em;max-width:none}
+p.howto b{font-family:var(--f-mono);font-size:.82em;letter-spacing:.06em;text-transform:uppercase;color:var(--accent);margin-right:4px}
 @media (prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
 @media print{
   .rail,.skip,.tools,.printopt,#hitlist,.dtab,.btnrow{display:none!important}
@@ -717,7 +725,7 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
   </div>
   <details class="revs"><summary>Revision history</summary>
     <ul class="tight">
-      <li><b>r01 (2026-12)</b> First public edition, by Bimal Subedi, PhD. Includes background sections for thirteen chapters and ten explanatory diagrams for the core equations. The development drafts below led to it.</li>
+      <li><b>r01 (2026-12)</b> First public edition, by Bimal Subedi, PhD. Includes background sections for thirteen chapters and ten explanatory diagrams for the core equations, five animated flow diagrams, three model-driven charts and "How to read it" notes. The development drafts below led to it.</li>
       <li><b>Draft 20 (2026-12)</b> Equations set one relation per line with a labelled symbols block; new content and figures in 1.5 (comparison in numbers, project-fit table), 2.8 (Martin jet correlation, jet configurations), 2.13 (ride-through), 6.10 (rear-door sizing), 7.3 (chiller-free limits), 7.4 (temperature match).</li>
       <li><b>Draft 19 (2026-12)</b> Fifteen new figures and flowcharts (CFD gates, compatibility matrix, fabrication route, test loop, filtration scale, temperature stack-up, maintenance cadence, review gates, leak defense, resistance budget, series vs parallel, ASHRAE classes, pressure budget); 2026 research and OCP updates.</li>
       <li><b>Draft 18 (2026-12)</b> Engineering-drawing edition: title-block header, instrument-tag numbering, chapter sheets, design-perspective and caution callouts, IBM Plex type.</li>
@@ -999,6 +1007,50 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
   </table></div>
   <p class="caption">Capacities are indicative ranges from published products. Confirm against the specific unit at your approach temperature and glycol percentage.</p>
 
+  <figure class="fig anim"><figcaption><span class="fno"></span>The heat path, moving<small>Temperatures from the worked example (chapter 8.2). Animated; it pauses if your device asks for reduced motion.</small></figcaption><div class="plot"><svg class="dia" viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" font-family="IBM Plex Sans, sans-serif" font-size="12" role="img" aria-label="Animated heat path from chip through the technology and facility loops to outdoor air"><title>Animated heat path from chip through the technology and facility loops to outdoor air</title><defs><marker id="m17a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs><rect x="20" y="120" width="110" height="70" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12"><tspan x="75.0" y="149.2">Chip</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="75.0" y="164.8">junction ≤ 90 °C</tspan></text>
+<rect x="160" y="120" width="110" height="70" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12"><tspan x="215.0" y="149.2">Cold plate</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="215.0" y="164.8">R = 0.035 K/W</tspan></text>
+<path id="p17a1" d="M270 140 L420 140" fill="none" stroke="var(--return)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M270 140 L420 140" fill="none" stroke="var(--return)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" class="anflow" style="animation-duration:1.2s"/>
+<path id="p17a2" d="M420 175 L270 175" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M420 175 L270 175" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" class="anflow" style="animation-duration:1.2s"/>
+<text fill="var(--return)" text-anchor="middle" font-size="10.5"><tspan x="345" y="130.0">TCS return 50 °C</tspan></text>
+<text fill="var(--supply)" text-anchor="middle" font-size="10.5"><tspan x="345" y="196.0">TCS supply 40 °C</tspan></text>
+<rect x="420" y="110" width="120" height="90" rx="8" fill="var(--sunken)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12"><tspan x="480.0" y="142.4">CDU</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="480.0" y="158.0">plate HX</tspan><tspan x="480.0" y="171.6">approach 3 K</tspan></text>
+<path id="p17a3" d="M540 140 L670 140" fill="none" stroke="var(--return)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M540 140 L670 140" fill="none" stroke="var(--return)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" class="anflow" style="animation-duration:1.2s"/>
+<path id="p17a4" d="M670 175 L540 175" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M670 175 L540 175" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" class="anflow" style="animation-duration:1.2s"/>
+<text fill="var(--return)" text-anchor="middle" font-size="10.5"><tspan x="605" y="130.0">FWS return ≈ 47 °C</tspan></text>
+<text fill="var(--supply)" text-anchor="middle" font-size="10.5"><tspan x="605" y="196.0">FWS supply 37 °C</tspan></text>
+<rect x="670" y="110" width="110" height="90" rx="8" fill="var(--sunken)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12"><tspan x="725.0" y="149.2">Dry cooler</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="725.0" y="164.8">approach 8 K</tspan></text>
+<path d="M795 155 q 20 -14 40 0 t 40 0" fill="none" stroke="var(--muted)" stroke-width="2" class="anflow" stroke-dasharray="4 8"/>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="835" y="132.0">air 29 °C</tspan></text>
+<path d="M130 155 L157 155" fill="none" stroke="var(--return)" stroke-width="3" marker-end="url(#m17a)"/>
+<circle r="4" fill="var(--return)"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17a1" xlink:href="#p17a1"/></animateMotion></circle>
+<circle r="4" fill="var(--return)"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-0.80s"><mpath href="#p17a1" xlink:href="#p17a1"/></animateMotion></circle>
+<circle r="4" fill="var(--return)"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-1.60s"><mpath href="#p17a1" xlink:href="#p17a1"/></animateMotion></circle>
+<circle r="4" fill="var(--return)"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17a3" xlink:href="#p17a3"/></animateMotion></circle>
+<circle r="4" fill="var(--return)"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-0.80s"><mpath href="#p17a3" xlink:href="#p17a3"/></animateMotion></circle>
+<circle r="4" fill="var(--return)"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-1.60s"><mpath href="#p17a3" xlink:href="#p17a3"/></animateMotion></circle>
+<circle r="4" fill="var(--supply)"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17a2" xlink:href="#p17a2"/></animateMotion></circle>
+<circle r="4" fill="var(--supply)"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-0.80s"><mpath href="#p17a2" xlink:href="#p17a2"/></animateMotion></circle>
+<circle r="4" fill="var(--supply)"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-1.60s"><mpath href="#p17a2" xlink:href="#p17a2"/></animateMotion></circle>
+<circle r="4" fill="var(--supply)"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17a4" xlink:href="#p17a4"/></animateMotion></circle>
+<circle r="4" fill="var(--supply)"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-0.80s"><mpath href="#p17a4" xlink:href="#p17a4"/></animateMotion></circle>
+<circle r="4" fill="var(--supply)"><animateMotion dur="2.4s" repeatCount="indefinite" begin="-1.60s"><mpath href="#p17a4" xlink:href="#p17a4"/></animateMotion></circle>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11.5"><tspan x="75" y="240.0">Q = 1,200 W per GPU</tspan></text>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11.5"><tspan x="345" y="240.0">Technology cooling system (TCS)</tspan></text>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11.5"><tspan x="605" y="240.0">Facility water system (FWS)</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="11"><tspan x="450" y="280.0">Each box costs temperature: 90 °C at the junction falls to 29 °C ambient through the stack-up of chapter 8.2.</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="11"><tspan x="450" y="300.0">Blue = colder supply, orange = warmer return; moving dots show the coolant direction.</tspan></text></svg><div class="anctl"><button type="button" class="anbtn" aria-pressed="false">Pause animation</button></div></div><p class="howto"><b>How to read it.</b> Follow the heat from left to right. In each loop the coolant picks heat up on the orange leg and gives it away on the blue leg; every heat exchanger in between adds its approach temperature, which is why the chip runs some 60 K above outdoor air.</p></figure>
   <h3>Single-phase immersion</h3>
   <p>Whole servers sit in a tank of dielectric fluid. Pumps circulate fluid through the tank and out to a heat exchanger. There is no residual air load and no fans, but chip-level heat transfer is weaker than a cold plate. The single-phase immersion chapter in Part VI covers it in detail.</p>
 </section>
@@ -1519,6 +1571,45 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
   <div class="eq">\[ \overline{\mathrm{Nu}}_T=3.66+\frac{0.0668\,\mathrm{Gz}}{1+0.04\,\mathrm{Gz}^{2/3}} \]\[ \mathrm{Gz}=\frac{\mathrm{Re}\,\mathrm{Pr}\,D_h}{L} \]
 \[ \Delta P=\left[f_D\,\frac{L}{D_h}+K(\infty)\right]\frac{\rho v^{2}}{2} \]\[ K(\infty)\approx 1.25\ \text{(circular)},\quad 0.7\text{–}1.5\ \text{(rectangular)} \]
 <small>where \(\overline{\mathrm{Nu}}_T\) is the mean Nusselt number over length \(L\) for a thermally developing, hydrodynamically developed flow at uniform wall temperature, Gz is the Graetz number and \(K(\infty)\) the incremental pressure-drop (Hagenbach) factor for the developing region. For a 3 mm path in 150 µm channels \(K(\infty)\) can rival the fully developed friction term. <span class="src">Sources: Hausen (1943), as given in Bergman et al.; \(K(\infty)\) from Shah &amp; London (1978).</span></small></div>
+  <figure class="fig anim"><figcaption><span class="fno"></span>Why the wall layer matters<small>Laminar parallel-plate profile; dot speeds are proportional to local velocity. Animated schematic.</small></figcaption><div class="plot"><svg class="dia" viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" font-family="IBM Plex Sans, sans-serif" font-size="12" role="img" aria-label="Animated velocity profile in a channel: fluid near the walls moves slowly, the core moves fastest"><title>Animated velocity profile in a channel: fluid near the walls moves slowly, the core moves fastest</title><defs><marker id="m17b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs><rect x="60" y="40" width="780" height="10" fill="var(--return)" opacity=".55"/><rect x="60" y="200" width="780" height="10" fill="var(--return)" opacity=".55"/>
+<path id="p17b0" d="M60 58.3 L840 58.3" stroke="var(--rule)" stroke-dasharray="2 6"/>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="15.25s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17b0" xlink:href="#p17b0"/></animateMotion></circle>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="15.25s" repeatCount="indefinite" begin="-5.08s"><mpath href="#p17b0" xlink:href="#p17b0"/></animateMotion></circle>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="15.25s" repeatCount="indefinite" begin="-10.17s"><mpath href="#p17b0" xlink:href="#p17b0"/></animateMotion></circle>
+<path id="p17b1" d="M60 75.0 L840 75.0" stroke="var(--rule)" stroke-dasharray="2 6"/>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="5.76s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17b1" xlink:href="#p17b1"/></animateMotion></circle>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="5.76s" repeatCount="indefinite" begin="-1.92s"><mpath href="#p17b1" xlink:href="#p17b1"/></animateMotion></circle>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="5.76s" repeatCount="indefinite" begin="-3.84s"><mpath href="#p17b1" xlink:href="#p17b1"/></animateMotion></circle>
+<path id="p17b2" d="M60 91.7 L840 91.7" stroke="var(--rule)" stroke-dasharray="2 6"/>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="3.99s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17b2" xlink:href="#p17b2"/></animateMotion></circle>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="3.99s" repeatCount="indefinite" begin="-1.33s"><mpath href="#p17b2" xlink:href="#p17b2"/></animateMotion></circle>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="3.99s" repeatCount="indefinite" begin="-2.66s"><mpath href="#p17b2" xlink:href="#p17b2"/></animateMotion></circle>
+<path id="p17b3" d="M60 108.3 L840 108.3" stroke="var(--rule)" stroke-dasharray="2 6"/>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="3.37s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17b3" xlink:href="#p17b3"/></animateMotion></circle>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="3.37s" repeatCount="indefinite" begin="-1.12s"><mpath href="#p17b3" xlink:href="#p17b3"/></animateMotion></circle>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="3.37s" repeatCount="indefinite" begin="-2.25s"><mpath href="#p17b3" xlink:href="#p17b3"/></animateMotion></circle>
+<path id="p17b4" d="M60 125.0 L840 125.0" stroke="var(--rule)" stroke-dasharray="2 6"/>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="3.2s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17b4" xlink:href="#p17b4"/></animateMotion></circle>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="3.2s" repeatCount="indefinite" begin="-1.07s"><mpath href="#p17b4" xlink:href="#p17b4"/></animateMotion></circle>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="3.2s" repeatCount="indefinite" begin="-2.13s"><mpath href="#p17b4" xlink:href="#p17b4"/></animateMotion></circle>
+<path id="p17b5" d="M60 141.7 L840 141.7" stroke="var(--rule)" stroke-dasharray="2 6"/>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="3.37s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17b5" xlink:href="#p17b5"/></animateMotion></circle>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="3.37s" repeatCount="indefinite" begin="-1.12s"><mpath href="#p17b5" xlink:href="#p17b5"/></animateMotion></circle>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="3.37s" repeatCount="indefinite" begin="-2.25s"><mpath href="#p17b5" xlink:href="#p17b5"/></animateMotion></circle>
+<path id="p17b6" d="M60 158.3 L840 158.3" stroke="var(--rule)" stroke-dasharray="2 6"/>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="3.99s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17b6" xlink:href="#p17b6"/></animateMotion></circle>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="3.99s" repeatCount="indefinite" begin="-1.33s"><mpath href="#p17b6" xlink:href="#p17b6"/></animateMotion></circle>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="3.99s" repeatCount="indefinite" begin="-2.66s"><mpath href="#p17b6" xlink:href="#p17b6"/></animateMotion></circle>
+<path id="p17b7" d="M60 175.0 L840 175.0" stroke="var(--rule)" stroke-dasharray="2 6"/>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="5.76s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17b7" xlink:href="#p17b7"/></animateMotion></circle>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="5.76s" repeatCount="indefinite" begin="-1.92s"><mpath href="#p17b7" xlink:href="#p17b7"/></animateMotion></circle>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="5.76s" repeatCount="indefinite" begin="-3.84s"><mpath href="#p17b7" xlink:href="#p17b7"/></animateMotion></circle>
+<path id="p17b8" d="M60 191.7 L840 191.7" stroke="var(--rule)" stroke-dasharray="2 6"/>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="15.25s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17b8" xlink:href="#p17b8"/></animateMotion></circle>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="15.25s" repeatCount="indefinite" begin="-5.08s"><mpath href="#p17b8" xlink:href="#p17b8"/></animateMotion></circle>
+<circle r="3.5" fill="var(--supply)"><animateMotion dur="15.25s" repeatCount="indefinite" begin="-10.17s"><mpath href="#p17b8" xlink:href="#p17b8"/></animateMotion></circle>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12"><tspan x="450" y="32.0">Fully developed laminar flow: u(y) = 1.5 ū [1 − (2y/H)²]</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="11"><tspan x="450" y="236.0">Dots near the walls crawl; dots on the centreline move 1.5× the mean speed. The slow wall layer is where the heat must cross.</tspan></text></svg><div class="anctl"><button type="button" class="anbtn" aria-pressed="false">Pause animation</button></div></div><p class="howto"><b>How to read it.</b> Watch how slowly the fluid next to each wall moves. Heat from the wall has to conduct through this slow layer before the faster core can carry it away; a thinner channel makes the layer thinner and h larger, which is the whole case for micro-channels.</p></figure>
   <h3>Design consequences</h3>
   <ul class="tight">
     <li>Short paths (split-flow, MMC, jets) trade more inlets and outlets for higher mean h and lower total ΔP</li>
@@ -1608,6 +1699,87 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <small>where \(\theta=T-T_f\) is the excess temperature along the fin, \(P\) and \(A_c\) the fin perimeter and cross-section, \(t\) fin thickness, \(L\) fin height, \(L_c\) corrected height for an adiabatic tip, \(\eta_f\) fin efficiency, \(\eta_o\) overall surface efficiency, and \(A_f\), \(A_\mathrm{tot}\) fin and total wetted areas. <span class="src">Source: Kraus, Aziz &amp; Welty (2001); Bergman et al.</span></small></div>
   <figure class="fig"><figcaption><span class="fno"></span>Fin efficiency<small>Left: the universal curve versus mL. Right: copper plate fins 0.15 mm thick at three heat transfer coefficients. At micro-channel h values, height beyond 2–3 mm adds little.</small></figcaption>
     <div class="figpair"><div id="f-fineta"></div><div id="f-finh"></div></div></figure>
+  <figure class="fig anim"><figcaption><span class="fno"></span>Heat climbing the fins<small>Heat enters the base, conducts up each fin and leaves sideways into the coolant; the shading shows the fin cooling toward its tip. Animated schematic.</small></figcaption><div class="plot"><svg class="dia" viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" font-family="IBM Plex Sans, sans-serif" font-size="12" role="img" aria-label="Animated heat flow from the base up the fins and into the coolant"><title>Animated heat flow from the base up the fins and into the coolant</title><defs><marker id="m17e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs><rect x="80" y="210" width="740" height="30" fill="var(--s4)" opacity=".55"/>
+<defs><linearGradient id="g17e" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="var(--return)" stop-opacity=".6"/><stop offset="1" stop-color="var(--return)" stop-opacity=".08"/></linearGradient></defs>
+<rect x="110" y="60" width="26" height="150" fill="var(--s4)" opacity=".35"/><rect x="110" y="60" width="26" height="150" fill="url(#g17e)"/>
+<rect x="136" y="60" width="79" height="150" fill="var(--accent-soft)"/>
+<rect x="215" y="60" width="26" height="150" fill="var(--s4)" opacity=".35"/><rect x="215" y="60" width="26" height="150" fill="url(#g17e)"/>
+<rect x="241" y="60" width="79" height="150" fill="var(--accent-soft)"/>
+<rect x="320" y="60" width="26" height="150" fill="var(--s4)" opacity=".35"/><rect x="320" y="60" width="26" height="150" fill="url(#g17e)"/>
+<rect x="346" y="60" width="79" height="150" fill="var(--accent-soft)"/>
+<rect x="425" y="60" width="26" height="150" fill="var(--s4)" opacity=".35"/><rect x="425" y="60" width="26" height="150" fill="url(#g17e)"/>
+<rect x="451" y="60" width="79" height="150" fill="var(--accent-soft)"/>
+<rect x="530" y="60" width="26" height="150" fill="var(--s4)" opacity=".35"/><rect x="530" y="60" width="26" height="150" fill="url(#g17e)"/>
+<rect x="556" y="60" width="79" height="150" fill="var(--accent-soft)"/>
+<rect x="635" y="60" width="26" height="150" fill="var(--s4)" opacity=".35"/><rect x="635" y="60" width="26" height="150" fill="url(#g17e)"/>
+<rect x="661" y="60" width="79" height="150" fill="var(--accent-soft)"/>
+<rect x="740" y="60" width="26" height="150" fill="var(--s4)" opacity=".35"/><rect x="740" y="60" width="26" height="150" fill="url(#g17e)"/>
+<path id="p17e0" d="M123 236 L123 70" fill="none"/>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e0" xlink:href="#p17e0"/></animateMotion></circle>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.87s"><mpath href="#p17e0" xlink:href="#p17e0"/></animateMotion></circle>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-1.73s"><mpath href="#p17e0" xlink:href="#p17e0"/></animateMotion></circle>
+<path id="p17e00" d="M136 90 L170 90" fill="none"/>
+<circle r="2.5" fill="var(--return)"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e00" xlink:href="#p17e00"/></animateMotion></circle>
+<path id="p17e01" d="M136 140 L170 140" fill="none"/>
+<circle r="2.5" fill="var(--return)"><animateMotion dur="2.0s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e01" xlink:href="#p17e01"/></animateMotion></circle>
+<path id="p17e02" d="M136 185 L170 185" fill="none"/>
+<circle r="2.5" fill="var(--return)"><animateMotion dur="2.4000000000000004s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e02" xlink:href="#p17e02"/></animateMotion></circle>
+<path id="p17e1" d="M228 236 L228 70" fill="none"/>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e1" xlink:href="#p17e1"/></animateMotion></circle>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.87s"><mpath href="#p17e1" xlink:href="#p17e1"/></animateMotion></circle>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-1.73s"><mpath href="#p17e1" xlink:href="#p17e1"/></animateMotion></circle>
+<path id="p17e10" d="M241 90 L275 90" fill="none"/>
+<circle r="2.5" fill="var(--return)"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e10" xlink:href="#p17e10"/></animateMotion></circle>
+<path id="p17e11" d="M241 140 L275 140" fill="none"/>
+<circle r="2.5" fill="var(--return)"><animateMotion dur="2.0s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e11" xlink:href="#p17e11"/></animateMotion></circle>
+<path id="p17e12" d="M241 185 L275 185" fill="none"/>
+<circle r="2.5" fill="var(--return)"><animateMotion dur="2.4000000000000004s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e12" xlink:href="#p17e12"/></animateMotion></circle>
+<path id="p17e2" d="M333 236 L333 70" fill="none"/>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e2" xlink:href="#p17e2"/></animateMotion></circle>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.87s"><mpath href="#p17e2" xlink:href="#p17e2"/></animateMotion></circle>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-1.73s"><mpath href="#p17e2" xlink:href="#p17e2"/></animateMotion></circle>
+<path id="p17e20" d="M346 90 L380 90" fill="none"/>
+<circle r="2.5" fill="var(--return)"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e20" xlink:href="#p17e20"/></animateMotion></circle>
+<path id="p17e21" d="M346 140 L380 140" fill="none"/>
+<circle r="2.5" fill="var(--return)"><animateMotion dur="2.0s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e21" xlink:href="#p17e21"/></animateMotion></circle>
+<path id="p17e22" d="M346 185 L380 185" fill="none"/>
+<circle r="2.5" fill="var(--return)"><animateMotion dur="2.4000000000000004s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e22" xlink:href="#p17e22"/></animateMotion></circle>
+<path id="p17e3" d="M438 236 L438 70" fill="none"/>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e3" xlink:href="#p17e3"/></animateMotion></circle>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.87s"><mpath href="#p17e3" xlink:href="#p17e3"/></animateMotion></circle>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-1.73s"><mpath href="#p17e3" xlink:href="#p17e3"/></animateMotion></circle>
+<path id="p17e30" d="M451 90 L485 90" fill="none"/>
+<circle r="2.5" fill="var(--return)"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e30" xlink:href="#p17e30"/></animateMotion></circle>
+<path id="p17e31" d="M451 140 L485 140" fill="none"/>
+<circle r="2.5" fill="var(--return)"><animateMotion dur="2.0s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e31" xlink:href="#p17e31"/></animateMotion></circle>
+<path id="p17e32" d="M451 185 L485 185" fill="none"/>
+<circle r="2.5" fill="var(--return)"><animateMotion dur="2.4000000000000004s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e32" xlink:href="#p17e32"/></animateMotion></circle>
+<path id="p17e4" d="M543 236 L543 70" fill="none"/>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e4" xlink:href="#p17e4"/></animateMotion></circle>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.87s"><mpath href="#p17e4" xlink:href="#p17e4"/></animateMotion></circle>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-1.73s"><mpath href="#p17e4" xlink:href="#p17e4"/></animateMotion></circle>
+<path id="p17e40" d="M556 90 L590 90" fill="none"/>
+<circle r="2.5" fill="var(--return)"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e40" xlink:href="#p17e40"/></animateMotion></circle>
+<path id="p17e41" d="M556 140 L590 140" fill="none"/>
+<circle r="2.5" fill="var(--return)"><animateMotion dur="2.0s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e41" xlink:href="#p17e41"/></animateMotion></circle>
+<path id="p17e42" d="M556 185 L590 185" fill="none"/>
+<circle r="2.5" fill="var(--return)"><animateMotion dur="2.4000000000000004s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e42" xlink:href="#p17e42"/></animateMotion></circle>
+<path id="p17e5" d="M648 236 L648 70" fill="none"/>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e5" xlink:href="#p17e5"/></animateMotion></circle>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.87s"><mpath href="#p17e5" xlink:href="#p17e5"/></animateMotion></circle>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-1.73s"><mpath href="#p17e5" xlink:href="#p17e5"/></animateMotion></circle>
+<path id="p17e50" d="M661 90 L695 90" fill="none"/>
+<circle r="2.5" fill="var(--return)"><animateMotion dur="1.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e50" xlink:href="#p17e50"/></animateMotion></circle>
+<path id="p17e51" d="M661 140 L695 140" fill="none"/>
+<circle r="2.5" fill="var(--return)"><animateMotion dur="2.0s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e51" xlink:href="#p17e51"/></animateMotion></circle>
+<path id="p17e52" d="M661 185 L695 185" fill="none"/>
+<circle r="2.5" fill="var(--return)"><animateMotion dur="2.4000000000000004s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e52" xlink:href="#p17e52"/></animateMotion></circle>
+<path id="p17e6" d="M753 236 L753 70" fill="none"/>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17e6" xlink:href="#p17e6"/></animateMotion></circle>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-0.87s"><mpath href="#p17e6" xlink:href="#p17e6"/></animateMotion></circle>
+<circle r="3.5" fill="var(--return)"><animateMotion dur="2.6s" repeatCount="indefinite" begin="-1.73s"><mpath href="#p17e6" xlink:href="#p17e6"/></animateMotion></circle>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11"><tspan x="450" y="262.0">base (hot)</tspan></text>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11.5"><tspan x="450" y="40.0">fin tips run coolest: each fin is less effective toward its tip (η<tspan baseline-shift="sub" font-size="75%">f</tspan> &lt; 1)</tspan></text></svg><div class="anctl"><button type="button" class="anbtn" aria-pressed="false">Pause animation</button></div></div><p class="howto"><b>How to read it.</b> The orange dots rise up each fin and peel off sideways into the channels. The shading fades toward the tip because the fin has already given up much of its heat on the way, so the upper part runs closer to coolant temperature and does less work; that fall-off is what fin efficiency measures. Thicker or shorter fins, or a lower h, keep the tip warmer and the fin more efficient.</p></figure>
   <h3>Fin geometries</h3>
   <div class="tbl"><table>
     <thead><tr><th>Geometry</th><th>Correlation family</th><th>Notes</th></tr></thead>
@@ -2237,6 +2409,65 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <text fill="var(--muted)" font-size="10.5"><tspan x="828" y="30.0">return out</tspan></text>
 <text fill="var(--ink)" text-anchor="middle" font-size="11"><tspan x="680" y="332.9">Every tray path has the same header length:</tspan><tspan x="680" y="347.2">flow stays close to uniform</tspan></text>
 <line x1="450" y1="30" x2="450" y2="350" stroke="var(--rule)"/></svg></div></figure>
+  <figure class="fig anim"><figcaption><span class="fno"></span>Flow shares, moving<small>Relative tray flow (mean = 1) in an under-sized direct-return header, illustrative; dash speed is proportional to flow. Animated schematic.</small></figcaption><div class="plot"><svg class="dia" viewBox="0 0 900 330" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" font-family="IBM Plex Sans, sans-serif" font-size="12" role="img" aria-label="Animated branch flows: direct return starves the far trays, reverse return keeps them equal"><title>Animated branch flows: direct return starves the far trays, reverse return keeps them equal</title><defs><marker id="m17d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs><text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12.5"><tspan x="225" y="22.0">Direct return</tspan></text>
+<line x1="70" y1="44" x2="70" y2="280" stroke="var(--supply)" stroke-width="5"/><line x1="380" y1="44" x2="380" y2="280" stroke="var(--return)" stroke-width="5"/>
+<path id="p17d00" d="M70 260 L380 260" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M70 260 L380 260" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" class="anflow" style="animation-duration:0.96s"/>
+<rect x="170" y="246" width="110" height="28" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11"><tspan x="225.0" y="264.0">Tray 1</tspan></text>
+<text fill="var(--ink)" font-weight="600" font-size="11"><tspan x="390" y="264.0">1.25×</tspan></text>
+<path id="p17d01" d="M70 210 L380 210" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M70 210 L380 210" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" class="anflow" style="animation-duration:1.09s"/>
+<rect x="170" y="196" width="110" height="28" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11"><tspan x="225.0" y="214.0">Tray 2</tspan></text>
+<text fill="var(--ink)" font-weight="600" font-size="11"><tspan x="390" y="214.0">1.10×</tspan></text>
+<path id="p17d02" d="M70 160 L380 160" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M70 160 L380 160" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" class="anflow" style="animation-duration:1.2s"/>
+<rect x="170" y="146" width="110" height="28" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11"><tspan x="225.0" y="164.0">Tray 3</tspan></text>
+<text fill="var(--ink)" font-weight="600" font-size="11"><tspan x="390" y="164.0">1.00×</tspan></text>
+<path id="p17d03" d="M70 110 L380 110" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M70 110 L380 110" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" class="anflow" style="animation-duration:1.33s"/>
+<rect x="170" y="96" width="110" height="28" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11"><tspan x="225.0" y="114.0">Tray 4</tspan></text>
+<text fill="var(--ink)" font-weight="600" font-size="11"><tspan x="390" y="114.0">0.90×</tspan></text>
+<path id="p17d04" d="M70 60 L380 60" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M70 60 L380 60" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" class="anflow" style="animation-duration:1.6s"/>
+<rect x="170" y="46" width="110" height="28" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11"><tspan x="225.0" y="64.0">Tray 5</tspan></text>
+<text fill="var(--ink)" font-weight="600" font-size="11"><tspan x="390" y="64.0">0.75×</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="70" y="302.0">supply in (bottom)</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="380" y="302.0">return out (bottom)</tspan></text>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12.5"><tspan x="675" y="22.0">Reverse return</tspan></text>
+<line x1="520" y1="44" x2="520" y2="280" stroke="var(--supply)" stroke-width="5"/><line x1="830" y1="44" x2="830" y2="280" stroke="var(--return)" stroke-width="5"/>
+<path id="p17d10" d="M520 260 L830 260" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M520 260 L830 260" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" class="anflow" style="animation-duration:1.2s"/>
+<rect x="620" y="246" width="110" height="28" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11"><tspan x="675.0" y="264.0">Tray 1</tspan></text>
+<text fill="var(--ink)" font-weight="600" font-size="11"><tspan x="840" y="264.0">1.00×</tspan></text>
+<path id="p17d11" d="M520 210 L830 210" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M520 210 L830 210" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" class="anflow" style="animation-duration:1.2s"/>
+<rect x="620" y="196" width="110" height="28" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11"><tspan x="675.0" y="214.0">Tray 2</tspan></text>
+<text fill="var(--ink)" font-weight="600" font-size="11"><tspan x="840" y="214.0">1.00×</tspan></text>
+<path id="p17d12" d="M520 160 L830 160" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M520 160 L830 160" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" class="anflow" style="animation-duration:1.2s"/>
+<rect x="620" y="146" width="110" height="28" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11"><tspan x="675.0" y="164.0">Tray 3</tspan></text>
+<text fill="var(--ink)" font-weight="600" font-size="11"><tspan x="840" y="164.0">1.00×</tspan></text>
+<path id="p17d13" d="M520 110 L830 110" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M520 110 L830 110" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" class="anflow" style="animation-duration:1.2s"/>
+<rect x="620" y="96" width="110" height="28" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11"><tspan x="675.0" y="114.0">Tray 4</tspan></text>
+<text fill="var(--ink)" font-weight="600" font-size="11"><tspan x="840" y="114.0">1.00×</tspan></text>
+<path id="p17d14" d="M520 60 L830 60" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M520 60 L830 60" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" class="anflow" style="animation-duration:1.2s"/>
+<rect x="620" y="46" width="110" height="28" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11"><tspan x="675.0" y="64.0">Tray 5</tspan></text>
+<text fill="var(--ink)" font-weight="600" font-size="11"><tspan x="840" y="64.0">1.00×</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="520" y="302.0">supply in (bottom)</tspan></text>
+<text fill="var(--muted)" text-anchor="end" font-size="10.5"><tspan x="824" y="34.0">return out (top)</tspan></text>
+<line x1="450" y1="30" x2="450" y2="310" stroke="var(--rule)"/></svg><div class="anctl"><button type="button" class="anbtn" aria-pressed="false">Pause animation</button></div></div><p class="howto"><b>How to read it.</b> In direct return the nearest tray has the shortest path and runs fast while the farthest one starves. Reverse return gives every tray the same path length, so all trays run at the same speed. Sizing the header for ≤ 10% of tray ΔP gets either layout within about ±5%.</p></figure>
   <h3>Design rules</h3>
   <ul class="tight">
     <li>Keep total header ΔP at or below about 10% of tray ΔP for ±5% uniformity without balancing devices</li>
@@ -2843,6 +3074,12 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
   <div class="eq">\[ R(\dot V)=R_\infty+C\,\dot V^{-n}\quad(n\approx0.3\text{–}0.8) \]\[ \Delta P(\dot V)=A\,\dot V+B\,\dot V^{2} \]\[ C_v=Q_\mathrm{gpm}\sqrt{\frac{\mathrm{SG}}{\Delta P_\mathrm{psi}}} \]
 <small>where \(R_\infty\) is the flow-independent resistance (interface and conduction), \(A\) captures laminar channel friction and \(B\) inertial losses in plenums and fittings. The OCP specification asks for these fits from at least six flows between 25% and 150% of rated flow at 45 °C. <span class="src">Source: OCP Cold Plate Test Specification v1.0.0 (2026).</span></small></div>
 
+  <h3>Where the resistance goes as flow rises</h3>
+  <p>The step-by-step model above can be run over a range of flows to show which term limits a design. The two charts below use the calculator's default plate (50 × 60 mm copper plate, 150 µm channels and fins 2 mm tall, 800 mm² source at 1,200 W, PG25 at 35 °C) and the same equations, so they move with nothing but flow and channel width.</p>
+  <figure class="fig"><figcaption><span class="fno"></span>Thermal resistance components versus flow<small>Computed in this page with the chapter 5.4 model (calculator C2 defaults). The caloric term 1/(2ṁc<sub>p</sub>) falls as 1/flow; convection is small for this fine-channel plate and changes little in laminar flow; spreading, base conduction and the interface do not depend on flow at all.</small></figcaption><div id="f-rcomp"></div>
+  <p class="howto"><b>How to read it.</b> Find your flow on the horizontal axis and read up: the tallest curve is the one to attack. Below about 0.6 L/min the caloric term (the coolant heating up) is the largest, so more flow pays off quickly. At the 1.5 L/min default, spreading plus base (about 18 mK/W) and the interface (about 12 mK/W) already make up some 80% of the total of about 38 mK/W. These flat curves set a floor that no pump can remove; past that point a better interface material, a thicker or more conductive base, or a larger source area are the levers that work.</p></figure>
+  <figure class="fig"><figcaption><span class="fno"></span>Thermal resistance versus pumping power for three channel widths<small>Same model, flow swept from 0.3 to 6 L/min; channel and fin widths equal; pumping power = flow × plate pressure drop. Dots mark 1.5 L/min. Log horizontal axis.</small></figcaption><div id="f-rpp"></div>
+  <p class="howto"><b>How to read it.</b> Each curve is one geometry; moving along it means only turning up the pump. The lower-left corner is best: low resistance for little pumping power. Here 300 µm channels are worse everywhere because convection becomes a large term. Between 100 and 150 µm the curves cross near 0.15 W: below that the wider channel wins because it needs less pressure, above it the narrower one wins. All curves bend flat where interface and spreading take over. Comparing curves at equal pumping power, not equal flow, is the fair way to compare cold plate designs.</p></figure>
   <h3>Typical design ranges</h3>
   <div class="tbl"><table>
     <thead><tr><th>Parameter</th><th>Skived micro-channel GPU plate</th><th>Pin fin plate</th><th>Jet impingement plate</th></tr></thead>
@@ -3123,6 +3360,51 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 \[ Q_m=\frac{\dot V}{n_m} \qquad v_m=\frac{Q_m}{w_\mathrm{in}\,H_m} \qquad v_\mathrm{slot}=\frac{Q_m}{w_\mathrm{in}\,W\,\varepsilon} \qquad v_\mathrm{ch}=\frac{Q_m}{2\,N\,w_c\,H_c} \]
 <small>where \(P_m\) is the manifold pitch, \(w_\mathrm{in}\), \(w_\mathrm{out}\) the inlet and outlet channel widths, \(w_\mathrm{mw}\) the manifold wall thickness, \(H_m\) the manifold channel height, \(n_m\) the number of inlet manifold channels over the fin-field length \(L\), \(n_p\) the number of micro-channel flow paths, \(L_p\) the path length between inlet and outlet centers, \(Q_m\) the flow carried by one inlet channel, \(v_m\) the velocity at its entrance, \(v_\mathrm{slot}\) the velocity entering the fin gaps (porosity \(\varepsilon\)) and \(v_\mathrm{ch}\) the micro-channel velocity; \(N\), \(w_c\), \(H_c\), \(W\) as in the design-equations chapter. <span class="src">Source: unit-cell description after Harpole &amp; Eninger (1991), Copeland et al. (1997) and Ryu, Choi &amp; Kim (2003).</span></small></div>
 
+  <figure class="fig anim"><figcaption><span class="fno"></span>Inside a manifold micro-channel cell<small>Cross-section along the channels. Each path turns down from an inlet slot, runs only half a manifold pitch through the fins and turns up into an outlet slot. Animated schematic.</small></figcaption><div class="plot"><svg class="dia" viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" font-family="IBM Plex Sans, sans-serif" font-size="12" role="img" aria-label="Animated flow inside one manifold micro-channel cell: down the inlet slot, along the channels, up the outlet slots"><title>Animated flow inside one manifold micro-channel cell: down the inlet slot, along the channels, up the outlet slots</title><defs><marker id="m17c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs><rect x="60" y="40" width="780" height="100" fill="var(--sunken)" stroke="var(--rule)"/>
+<rect x="100" y="40" width="60" height="100" fill="var(--surface)" stroke="var(--rule)"/>
+<rect x="420" y="40" width="60" height="100" fill="var(--surface)" stroke="var(--rule)"/>
+<rect x="740" y="40" width="60" height="100" fill="var(--surface)" stroke="var(--rule)"/>
+<rect x="260" y="40" width="60" height="100" fill="var(--surface)" stroke="var(--rule)"/><rect x="580" y="40" width="60" height="100" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--return)" text-anchor="middle" font-size="10.5"><tspan x="130" y="30.0">outlet</tspan></text>
+<text fill="var(--supply)" text-anchor="middle" font-size="10.5"><tspan x="290" y="30.0">inlet</tspan></text>
+<text fill="var(--return)" text-anchor="middle" font-size="10.5"><tspan x="450" y="30.0">outlet</tspan></text>
+<text fill="var(--supply)" text-anchor="middle" font-size="10.5"><tspan x="610" y="30.0">inlet</tspan></text>
+<text fill="var(--return)" text-anchor="middle" font-size="10.5"><tspan x="770" y="30.0">outlet</tspan></text>
+<rect x="60" y="140" width="780" height="70" fill="var(--accent-soft)" stroke="var(--rule)"/>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="450" y="203.0">micro-channel layer (channels run left–right, fins in between)</tspan></text>
+<rect x="60" y="210" width="780" height="26" fill="var(--s4)" opacity=".5"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="10.5"><tspan x="450" y="227.0">base and die</tspan></text>
+<path d="M120 268 L120 240" fill="none" stroke="var(--return)" stroke-width="1.6" marker-end="url(#m17c)"/>
+<path d="M200 268 L200 240" fill="none" stroke="var(--return)" stroke-width="1.6" marker-end="url(#m17c)"/>
+<path d="M280 268 L280 240" fill="none" stroke="var(--return)" stroke-width="1.6" marker-end="url(#m17c)"/>
+<path d="M360 268 L360 240" fill="none" stroke="var(--return)" stroke-width="1.6" marker-end="url(#m17c)"/>
+<path d="M440 268 L440 240" fill="none" stroke="var(--return)" stroke-width="1.6" marker-end="url(#m17c)"/>
+<path d="M520 268 L520 240" fill="none" stroke="var(--return)" stroke-width="1.6" marker-end="url(#m17c)"/>
+<path d="M600 268 L600 240" fill="none" stroke="var(--return)" stroke-width="1.6" marker-end="url(#m17c)"/>
+<path d="M680 268 L680 240" fill="none" stroke="var(--return)" stroke-width="1.6" marker-end="url(#m17c)"/>
+<path d="M760 268 L760 240" fill="none" stroke="var(--return)" stroke-width="1.6" marker-end="url(#m17c)"/>
+<text fill="var(--return)" text-anchor="middle" font-size="11"><tspan x="450" y="290.0">heat from the die enters along the whole base</tspan></text>
+<path id="p17c0" d="M290 50 L290 175 L130 175 L130 50" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M290 50 L290 175 L130 175 L130 50" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" class="anflow" style="animation-duration:1.2s"/>
+<circle r="4" fill="var(--supply)"><animateMotion dur="3.0s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17c0" xlink:href="#p17c0"/></animateMotion></circle>
+<circle r="4" fill="var(--supply)"><animateMotion dur="3.0s" repeatCount="indefinite" begin="-1.00s"><mpath href="#p17c0" xlink:href="#p17c0"/></animateMotion></circle>
+<circle r="4" fill="var(--supply)"><animateMotion dur="3.0s" repeatCount="indefinite" begin="-2.00s"><mpath href="#p17c0" xlink:href="#p17c0"/></animateMotion></circle>
+<path id="p17c1" d="M290 50 L290 175 L450 175 L450 50" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M290 50 L290 175 L450 175 L450 50" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" class="anflow" style="animation-duration:1.2s"/>
+<circle r="4" fill="var(--supply)"><animateMotion dur="3.0s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17c1" xlink:href="#p17c1"/></animateMotion></circle>
+<circle r="4" fill="var(--supply)"><animateMotion dur="3.0s" repeatCount="indefinite" begin="-1.00s"><mpath href="#p17c1" xlink:href="#p17c1"/></animateMotion></circle>
+<circle r="4" fill="var(--supply)"><animateMotion dur="3.0s" repeatCount="indefinite" begin="-2.00s"><mpath href="#p17c1" xlink:href="#p17c1"/></animateMotion></circle>
+<path id="p17c2" d="M610 50 L610 175 L450 175 L450 50" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M610 50 L610 175 L450 175 L450 50" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" class="anflow" style="animation-duration:1.2s"/>
+<circle r="4" fill="var(--supply)"><animateMotion dur="3.0s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17c2" xlink:href="#p17c2"/></animateMotion></circle>
+<circle r="4" fill="var(--supply)"><animateMotion dur="3.0s" repeatCount="indefinite" begin="-1.00s"><mpath href="#p17c2" xlink:href="#p17c2"/></animateMotion></circle>
+<circle r="4" fill="var(--supply)"><animateMotion dur="3.0s" repeatCount="indefinite" begin="-2.00s"><mpath href="#p17c2" xlink:href="#p17c2"/></animateMotion></circle>
+<path id="p17c3" d="M610 50 L610 175 L770 175 L770 50" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" opacity=".35"/>
+<path d="M610 50 L610 175 L770 175 L770 50" fill="none" stroke="var(--supply)" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 12" class="anflow" style="animation-duration:1.2s"/>
+<circle r="4" fill="var(--supply)"><animateMotion dur="3.0s" repeatCount="indefinite" begin="-0.00s"><mpath href="#p17c3" xlink:href="#p17c3"/></animateMotion></circle>
+<circle r="4" fill="var(--supply)"><animateMotion dur="3.0s" repeatCount="indefinite" begin="-1.00s"><mpath href="#p17c3" xlink:href="#p17c3"/></animateMotion></circle>
+<circle r="4" fill="var(--supply)"><animateMotion dur="3.0s" repeatCount="indefinite" begin="-2.00s"><mpath href="#p17c3" xlink:href="#p17c3"/></animateMotion></circle>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="10.5"><tspan x="370" y="160.0">L<tspan baseline-shift="sub" font-size="75%">p</tspan> ≈ half a manifold pitch</tspan></text></svg><div class="anctl"><button type="button" class="anbtn" aria-pressed="false">Pause animation</button></div></div><p class="howto"><b>How to read it.</b> Compare the path length with the plate length: each drop of coolant touches only a short stretch of fins, so the boundary layer never fully develops (high h) and the pressure drop stays low. The price is two layers, two 90° turns per path and the need to feed every slot evenly (section on maldistribution below).</p></figure>
   <h3>First-order pressure-drop model</h3>
   <div class="eq">\[ \Delta P_\mathrm{MMC}=\Delta P_\mathrm{man,in}+\Delta P_\mathrm{turn,in}+\Delta P_\mathrm{ch}+\Delta P_\mathrm{turn,out}+\Delta P_\mathrm{man,out} \]
 \[ \Delta P_\mathrm{man}\approx\phi\,f_D\,\frac{W}{D_{h,m}}\,\frac{\rho v_m^{2}}{2},\quad \phi=\int_0^1(1-s)^{n}ds=\begin{cases}1/2 &amp; \text{laminar } (n=1)\\ 1/3 &amp; \text{turbulent } (n=2)\end{cases} \qquad \Delta P_\mathrm{turn}\approx K_t\,\frac{\rho\left(v_\mathrm{slot}^{2}+v_\mathrm{ch}^{2}\right)}{2} \]
@@ -5725,6 +6007,9 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
   <p class="sub">Symptoms, likely causes, and what to check first.</p>
   <h3>Background</h3>
   <p>Most liquid-cooling problems announce themselves as a temperature alarm, but the cause can sit anywhere in the chain from die to dry cooler. Effective troubleshooting starts by asking how widespread the symptom is: one device points to its own plate, interface or branch; a whole rack points to shared filters, pumps or fluid condition; the whole loop points to the CDU or facility side. Comparing with the commissioning baseline at the same load and flow is the fastest way to separate a real change from normal variation. The flowchart and symptom table below follow that logic.</p>
+  <figure class="fig"><figcaption><span class="fno"></span>Room dew point versus room temperature and humidity<small>Magnus formula (Alduchov &amp; Eskridge 1996 coefficients, 17.62 and 243.12 °C), accurate to about 0.4 K between −40 and 50 °C. Dashed lines mark a chilled-water supply at 18 °C and a warm-water TCS supply at 30 °C.</small></figcaption><div id="f-dew"></div>
+  <p class="howto"><b>How to read it.</b> Find the room temperature on the horizontal axis and go up to the curve for the room's relative humidity; the height is the dew point. Any pipe or plate colder than that line will sweat. A 30 °C warm-water supply stays dry in any room inside the ASHRAE recommended envelope (dew point at most 15 °C); an 18 °C supply condenses once a 27 °C room passes about 58% RH. When a condensation alarm comes in, check this first: supply temperature, room temperature and humidity.</p></figure>
+
 
   <figure class="fig"><figcaption><span class="fno"></span>Troubleshooting a temperature alarm<small>Paths built from the first three rows of the symptom table below; see the table for flow, chemistry and leak symptoms. Source: this chapter.</small></figcaption><div class="plot"><svg class="dia" viewBox="0 0 900 440" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif" font-size="12" role="img" aria-label="Troubleshooting flow for a temperature alarm"><title>Troubleshooting flow for a temperature alarm</title><defs><marker id="m13g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs><rect x="350" y="16" width="200" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--rule)"/>
 <text fill="var(--ink)" text-anchor="middle" font-weight="600"><tspan x="450.0" y="42.0">Temperature alarm</tspan></text>
@@ -7512,6 +7797,36 @@ window.FIG=(function(){
       series:[[5,3],[10,1],[15,0]].map(function(z){return {name:'ΔT allowed = '+z[0]+' K',c:z[1],pts:vv.map(function(v){return [v,v*3.98*z[0]/60]})}})});
   })();
 
+
+  /* r22: flow-sweep charts, dew point, animation control */
+  (function(){
+    var base={P:1200,As:800,fluid:'pg25',tin:35,lpm:1.5,W:50,L:60,wc:150,wf:150,H:2,tb:2,kmat:390,tim:10,nseg:1,dev:false};
+    try{var fs=$('c2fluid');if(fs&&[].some.call(fs.options,function(o){return o.value==='pg25'}))base.fluid='pg25';else if(fs)base.fluid=fs.options[0].value;var ms=$('c2mat');if(ms)base.kmat=+ms.options[0].value}catch(e){}
+    var fl=rng(0.3,6,57);
+    var comp=fl.map(function(q){var r=c2calc(Object.assign({},base,{lpm:q}));return [q,r]});
+    function ser(name,c,fn,dash){return {name:name,c:c,dash:dash,pts:comp.map(function(p){return [p[0],fn(p[1])*1000]})}}
+    var tot=comp.map(function(p){return p[1].Rtot*1000}),ym=G.nice(Math.max.apply(null,tot.slice(1)));
+    if($('f-rcomp'))G.line($('f-rcomp'),{h:300,x:{min:0.3,max:6,ticks:[1,2,3,4,5,6],label:'Flow, L/min',unit:'L/min'},y:{min:0,max:ym.max,ticks:ym.ticks,label:'Thermal resistance, mK/W',unit:'mK/W'},
+      vlines:[{x:1.5,label:'default'}],series:[ser('Total',0,function(r){return r.Rtot}),ser('Caloric',1,function(r){return r.Rcal},'6 4'),ser('Convection',2,function(r){return r.Rconv},'6 4'),ser('Spreading + base',3,function(r){return r.Rsp+r.R1d},'2 3'),ser('Interface',4,function(r){return r.Rtim},'2 3')]});
+    var ws=[100,150,300],S=[],D=[],mx=0;
+    ws.forEach(function(w,i){var pts=fl.map(function(q){var r=c2calc(Object.assign({},base,{lpm:q,wc:w,wf:w}));mx=Math.max(mx,r.Rtot*1000);return [Math.max(r.pp,1e-4),r.Rtot*1000]});
+      S.push({name:w+' µm',c:i,pts:pts});var r0=c2calc(Object.assign({},base,{lpm:1.5,wc:w,wf:w}));D.push({x:r0.pp,y:r0.Rtot*1000,c:i})});
+    var y2=G.nice(Math.min(mx,150));
+    if($('f-rpp'))G.line($('f-rpp'),{h:300,x:{min:0.001,max:10,log:true,ticks:[0.001,0.01,0.1,1,10],label:'Pumping power per plate, W',unit:'W',fmt:function(v){return v<0.01?v.toFixed(3):v<1?String(+v.toFixed(2)):String(v)}},
+      y:{min:0,max:y2.max,ticks:y2.ticks,label:'Thermal resistance, mK/W',unit:'mK/W'},dots:D,series:S});
+    function dew(T,RH){var g=Math.log(RH/100)+17.62*T/(243.12+T);return 243.12*g/(17.62-g)}
+    var Ts=rng(18,35,34),rhs=[30,45,60,80];
+    if($('f-dew'))G.line($('f-dew'),{h:290,x:{min:18,max:35,ticks:[18,21,24,27,30,33],label:'Room dry-bulb temperature, °C',unit:'°C'},y:{min:0,max:35,ticks:[0,5,10,15,20,25,30,35],label:'Dew point, °C',unit:'°C'},
+      hlines:[{y:18,label:'chilled supply 18 °C'},{y:30,label:'warm-water TCS supply 30 °C'}],
+      series:rhs.map(function(rh,i){return {name:rh+'% RH',c:i,pts:Ts.map(function(T){return [T,dew(T,rh)]})}})});
+    var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+    [].forEach.call(document.querySelectorAll('figure.anim'),function(f){
+      var svg=f.querySelector('svg'),b=f.querySelector('.anbtn');if(!svg||!b)return;
+      function set(p){try{p?svg.pauseAnimations():svg.unpauseAnimations()}catch(e){}f.classList.toggle('paused',p);b.textContent=p?'Play animation':'Pause animation';b.setAttribute('aria-pressed',p?'true':'false')}
+      b.addEventListener('click',function(){set(!f.classList.contains('paused'))});
+      if(reduce)setTimeout(function(){set(true)},0);
+    });
+  })();
   c1();c2();c3();c4();c5();c6();c7();
 
 
