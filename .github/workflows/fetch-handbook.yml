@@ -34,3 +34,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add handbook.html
           git diff --cached --quiet || git commit -m "Update handbook.html (r01 with animations and model charts)"
+          git push
