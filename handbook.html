@@ -717,7 +717,7 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
   </div>
   <details class="revs"><summary>Revision history</summary>
     <ul class="tight">
-      <li><b>r01 (2026-12)</b> First public edition, by Bimal Subedi, PhD. The development drafts below led to it.</li>
+      <li><b>r01 (2026-12)</b> First public edition, by Bimal Subedi, PhD. Includes background sections for thirteen chapters and ten explanatory diagrams for the core equations. The development drafts below led to it.</li>
       <li><b>Draft 20 (2026-12)</b> Equations set one relation per line with a labelled symbols block; new content and figures in 1.5 (comparison in numbers, project-fit table), 2.8 (Martin jet correlation, jet configurations), 2.13 (ride-through), 6.10 (rear-door sizing), 7.3 (chiller-free limits), 7.4 (temperature match).</li>
       <li><b>Draft 19 (2026-12)</b> Fifteen new figures and flowcharts (CFD gates, compatibility matrix, fabrication route, test loop, filtration scale, temperature stack-up, maintenance cadence, review gates, leak defense, resistance budget, series vs parallel, ASHRAE classes, pressure budget); 2026 research and OCP updates.</li>
       <li><b>Draft 18 (2026-12)</b> Engineering-drawing edition: title-block header, instrument-tag numbering, chapter sheets, design-perspective and caution callouts, IBM Plex type.</li>
@@ -1006,6 +1006,9 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <section id="comparison" data-t="Technology comparison">
   <h2>Technology comparison</h2>
   <p class="sub">Single-phase options against air and two-phase.</p>
+  <h3>Background</h3>
+  <p>Choosing a cooling method is a system decision, not a component one. The same accelerator can be cooled by air, cold plates, immersion or two-phase systems; what differs is how much heat each method moves into liquid, at what temperature, with what facility, fluids and service model. Air cooling is simple and universal but limited by the low heat capacity of air and the fan power needed to move it. Single-phase cold plates take most of the heat at the source into water-based coolant, leave a residual air load and fit existing rack form factors. Immersion captures nearly all heat but changes how servers are handled and serviced. Two-phase systems use latent heat for near-isothermal surfaces at the cost of pressure, fluid and control complexity. The table and charts that follow compare them on the axes that usually decide a project: rack density, capture ratio, fluids, failure modes and supply-chain maturity.</p>
+
   <div class="tbl"><table>
     <thead><tr><th>Attribute</th><th>Air</th><th>1φ cold plate</th><th>1φ immersion</th><th>2φ (cold plate or immersion)</th></tr></thead>
     <tbody>
@@ -1220,6 +1223,19 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <section id="energy" data-t="Energy balance &amp; caloric rise">
   <h2>Energy balance &amp; caloric rise</h2>
   <p class="sub">Every sizing exercise starts here.</p>
+  <figure class="fig"><figcaption><span class="fno"></span>The energy balance, pictured<small>The control volume behind the equation below: everything inside the dashed boundary is lumped; only the flow and the heat crossing it matter. Source: steady-flow energy equation.</small></figcaption><div class="plot"><svg class="dia" viewBox="0 0 900 230" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif" font-size="12" role="img" aria-label="Control volume for the steady-flow energy balance of a cold plate or rack"><title>Control volume for the steady-flow energy balance of a cold plate or rack</title><defs><marker id="m16a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs><rect x="330" y="50" width="240" height="110" rx="10" fill="var(--sunken)" stroke="var(--ink)" stroke-dasharray="6 4"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12.5"><tspan x="450" y="92.0">Control volume</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="11"><tspan x="450" y="112.0">cold plate, server or rack</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="450" y="134.0">steady state: energy in = energy out</tspan></text>
+<path d="M110 105 L326 105" fill="none" stroke="var(--supply)" stroke-width="3" marker-end="url(#m16a)"/>
+<text fill="var(--supply)" font-weight="600" font-size="12.5"><tspan x="120" y="90.0">ṁ, T<tspan baseline-shift="sub" font-size="75%">in</tspan></tspan></text>
+<text fill="var(--muted)" font-size="11"><tspan x="120" y="126.0">coolant in</tspan></text>
+<path d="M574 105 L790 105" fill="none" stroke="var(--return)" stroke-width="3" marker-end="url(#m16a)"/>
+<text fill="var(--return)" text-anchor="end" font-weight="600" font-size="12.5"><tspan x="760" y="90.0">ṁ, T<tspan baseline-shift="sub" font-size="75%">out</tspan></tspan></text>
+<text fill="var(--muted)" text-anchor="end" font-size="11"><tspan x="780" y="126.0">coolant out</tspan></text>
+<path d="M450 215 L450 164" fill="none" stroke="var(--return)" stroke-width="3" marker-end="url(#m16a)"/>
+<text fill="var(--ink)" font-weight="600" font-size="12"><tspan x="462" y="200.0">Q  (heat from the chips)</tspan></text>
+<text fill="var(--ink)" text-anchor="middle" font-weight="700" font-size="14"><tspan x="450" y="30.0">Q = ṁ · cₚ · (T<tspan baseline-shift="sub" font-size="75%">out</tspan> − T<tspan baseline-shift="sub" font-size="75%">in</tspan>)</tspan></text></svg></div></figure>
   <div class="eq">\[ Q=\dot m\,c_p\,(T_\mathrm{out}-T_\mathrm{in}) \qquad\Longrightarrow\qquad \dot V=\frac{Q}{\rho\,c_p\,\Delta T} \]
 <small>where \(Q\) is heat rate (W), \(\dot m\) mass flow (kg/s), \(c_p\) specific heat (J/kg·K), \(\rho\) density (kg/m³), \(\dot V\) volumetric flow (m³/s) and \(\Delta T=T_\mathrm{out}-T_\mathrm{in}\) the coolant temperature rise (K). Halving \(\Delta T\) doubles the flow. <span class="src">Source: steady-flow energy balance; Bergman et al., <i>Fundamentals of Heat and Mass Transfer</i>.</span></small></div>
   <div class="eq">\[ \dot V\,[\mathrm{L/min}]\approx 15.1\,\frac{Q\,[\mathrm{kW}]}{\Delta T\,[\mathrm{K}]}\ \ \text{(PG25, 40 °C)} \]\[ \dot V\,[\mathrm{L/min}]\approx 14.5\,\frac{Q\,[\mathrm{kW}]}{\Delta T\,[\mathrm{K}]}\ \ \text{(water, 40 °C)} \]
@@ -1264,6 +1280,36 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <section id="conduction" data-t="Conduction &amp; package thermal fundamentals">
   <h2>Conduction &amp; package thermal fundamentals</h2>
   <p class="sub">Heat starts in a few micrometres of silicon. What happens before it reaches the cold plate sets the limits for everything downstream.</p>
+  <figure class="fig"><figcaption><span class="fno"></span>Conduction and spreading, pictured<small>Left: the layers of the series-resistance equations below. Right: the spreading situation of chapter 2.11, where heat enters through a footprint smaller than the cold plate. Schematic.</small></figcaption><div class="plot"><svg class="dia" viewBox="0 0 900 270" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif" font-size="12" role="img" aria-label="One-dimensional conduction through layers and spreading from a small source into a base"><title>One-dimensional conduction through layers and spreading from a small source into a base</title><defs><marker id="m16b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs><text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12.5"><tspan x="210" y="22.0">Layers in series</tspan></text>
+<rect x="80" y="50" width="100" height="150" fill="var(--s4)" opacity=".35" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11.5"><tspan x="130.0" y="118.0">t₁, k₁</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="130.0" y="136.0">die</tspan></text>
+<rect x="180" y="50" width="50" height="150" fill="var(--s3)" opacity=".35" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11.5"><tspan x="205.0" y="118.0">t₂, k₂</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="205.0" y="136.0">TIM</tspan></text>
+<rect x="230" y="50" width="110" height="150" fill="var(--s1)" opacity=".35" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11.5"><tspan x="285.0" y="118.0">t₃, k₃</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="285.0" y="136.0">base</tspan></text>
+<text fill="var(--ink)" text-anchor="middle" font-size="11.5"><tspan x="80" y="218.0">T₁</tspan></text>
+<text fill="var(--ink)" text-anchor="middle" font-size="11.5"><tspan x="180" y="218.0">T₂</tspan></text>
+<text fill="var(--ink)" text-anchor="middle" font-size="11.5"><tspan x="230" y="218.0">T₃</tspan></text>
+<text fill="var(--ink)" text-anchor="middle" font-size="11.5"><tspan x="340" y="218.0">T₄</tspan></text>
+<path d="M60 236 L360 236" fill="none" stroke="var(--return)" stroke-width="2" marker-end="url(#m16b)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11.5"><tspan x="210" y="258.0">q″ = −k dT/dx · R = Σ t / (k A)</tspan></text>
+<line x1="450" y1="30" x2="450" y2="250" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12.5"><tspan x="680" y="22.0">Spreading from a small source</tspan></text>
+<rect x="520" y="70" width="320" height="70" fill="var(--s1)" opacity=".3" stroke="var(--rule)"/>
+<rect x="640" y="140" width="80" height="16" fill="var(--s2)" opacity=".8"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11"><tspan x="680" y="176.0">heat source A<tspan baseline-shift="sub" font-size="75%">s</tspan> (die)</tspan></text>
+<path d="M652.5 140 Q 614.0 110 570 72" fill="none" stroke="var(--return)" stroke-width="1.4"/>
+<path d="M665.0 140 Q 644.0 110 620 72" fill="none" stroke="var(--return)" stroke-width="1.4"/>
+<path d="M675.0 140 Q 668.0 110 660 72" fill="none" stroke="var(--return)" stroke-width="1.4"/>
+<path d="M685.0 140 Q 692.0 110 700 72" fill="none" stroke="var(--return)" stroke-width="1.4"/>
+<path d="M695.0 140 Q 716.0 110 740 72" fill="none" stroke="var(--return)" stroke-width="1.4"/>
+<path d="M707.5 140 Q 746.0 110 790 72" fill="none" stroke="var(--return)" stroke-width="1.4"/>
+<text fill="var(--ink)" font-size="11"><tspan x="530" y="62.0">base: thickness t<tspan baseline-shift="sub" font-size="75%">b,</tspan> conductivity k, area A<tspan baseline-shift="sub" font-size="75%">b</tspan></tspan></text>
+<text fill="var(--ink)" text-anchor="middle" font-size="11.5"><tspan x="680" y="210.0">heat fans out: R<tspan baseline-shift="sub" font-size="75%">sp</tspan> adds to t<tspan baseline-shift="sub" font-size="75%">b</tspan> / (k A<tspan baseline-shift="sub" font-size="75%">b</tspan>)</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="680" y="230.0">small source, thin base, low k → large R<tspan baseline-shift="sub" font-size="75%">sp</tspan></tspan></text></svg></div></figure>
   <div class="eq">\[ \mathbf{q}''=-k\,\nabla T \]\[ \rho c\,\frac{\partial T}{\partial t}=\nabla\!\cdot\!(k\,\nabla T)+q''' \]
 \[ R_\mathrm{layer}=\frac{t}{kA} \]\[ R_\mathrm{contact}=\frac{r_c}{A} \]\[ R_\mathrm{series}=\sum_i R_i \]\[ \frac{1}{R_\mathrm{parallel}}=\sum_i\frac{1}{R_i} \]
 <small>where \(\mathbf{q}''\) is heat flux (W/m²), \(k\) thermal conductivity (W/m·K), \(q'''\) volumetric heat generation (W/m³), \(t\) layer thickness (m), \(A\) area (m²) and \(r_c\) area-specific contact resistance (m²·K/W). A 0.775 mm silicon die (\(k\approx\) 120–150 W/m·K at operating temperature) carrying 100 W/cm² drops about 5–6 K across its thickness; silicon conductivity falls roughly as \(T^{-1.3}\), so hot dies conduct worse. <span class="src">Source: Fourier's law and the heat diffusion equation; Bergman et al.</span></small></div>
@@ -1361,6 +1407,34 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <section id="convection" data-t="Convection correlations">
   <h2>Convection correlations</h2>
   <p class="sub">How to estimate the heat transfer coefficient h inside channels and pipes.</p>
+  <figure class="fig"><figcaption><span class="fno"></span>What the convection symbols mean<small>Left: the hydraulic diameter of a rectangular channel. Right: h is defined against the bulk (mixed-mean) temperature, not the inlet or the centreline. Schematic.</small></figcaption><div class="plot"><svg class="dia" viewBox="0 0 900 270" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif" font-size="12" role="img" aria-label="Rectangular channel cross-section and the definition of the heat transfer coefficient"><title>Rectangular channel cross-section and the definition of the heat transfer coefficient</title><defs><marker id="m16c" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs><text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12.5"><tspan x="190" y="22.0">Channel cross-section</tspan></text>
+<rect x="120" y="60" width="140" height="160" fill="var(--accent-soft)" stroke="var(--ink)" stroke-width="2"/>
+<rect x="126" y="66" width="128" height="148" fill="none" stroke="var(--return)" stroke-dasharray="5 4"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12"><tspan x="190" y="140.0">A<tspan baseline-shift="sub" font-size="75%">c</tspan> = w · H</tspan></text>
+<text fill="var(--return)" text-anchor="middle" font-size="10.5"><tspan x="190" y="160.0">P<tspan baseline-shift="sub" font-size="75%">wet</tspan> (dashed)</tspan></text>
+<path d="M120 236 L260 236" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16c)"/>
+<path d="M260 236 L120 236" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16c)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="12" font-style="italic"><tspan x="190" y="254.0">w</tspan></text>
+<path d="M96 60 L96 220" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16c)"/>
+<path d="M96 220 L96 60" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16c)"/>
+<text fill="var(--ink)" text-anchor="end" font-size="12" font-style="italic"><tspan x="84" y="144.0">H</tspan></text>
+<text fill="var(--ink)" font-weight="600" font-size="12"><tspan x="330" y="120.0">D<tspan baseline-shift="sub" font-size="75%">h</tspan> = 4 A<tspan baseline-shift="sub" font-size="75%">c</tspan> / P<tspan baseline-shift="sub" font-size="75%">wet</tspan></tspan></text>
+<text fill="var(--ink)" font-size="12"><tspan x="330" y="140.0">= 2wH / (w + H)</tspan></text>
+<line x1="500" y1="30" x2="500" y2="250" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12.5"><tspan x="700" y="22.0">Along the channel</tspan></text>
+<rect x="530" y="70" width="340" height="12" fill="var(--return)" opacity=".6"/>
+<rect x="530" y="190" width="340" height="12" fill="var(--return)" opacity=".6"/>
+<text fill="var(--return)" text-anchor="end" font-size="11"><tspan x="870" y="62.0">wall at T<tspan baseline-shift="sub" font-size="75%">s</tspan></tspan></text>
+<path d="M560 222 L560 205" fill="none" stroke="var(--return)" stroke-width="1.6" marker-end="url(#m16c)"/>
+<path d="M650 222 L650 205" fill="none" stroke="var(--return)" stroke-width="1.6" marker-end="url(#m16c)"/>
+<path d="M740 222 L740 205" fill="none" stroke="var(--return)" stroke-width="1.6" marker-end="url(#m16c)"/>
+<path d="M830 222 L830 205" fill="none" stroke="var(--return)" stroke-width="1.6" marker-end="url(#m16c)"/>
+<text fill="var(--return)" text-anchor="middle" font-size="11"><tspan x="700" y="240.0">q″ into the fluid</tspan></text>
+<path d="M545 100 L600 100" fill="none" stroke="var(--supply)" stroke-width="1.6" marker-end="url(#m16c)"/>
+<path d="M545 136 L600 136" fill="none" stroke="var(--supply)" stroke-width="1.6" marker-end="url(#m16c)"/>
+<path d="M545 172 L600 172" fill="none" stroke="var(--supply)" stroke-width="1.6" marker-end="url(#m16c)"/>
+<text fill="var(--ink)" font-size="11.5"><tspan x="620" y="140.0">bulk (mixed-mean) T<tspan baseline-shift="sub" font-size="75%">m,</tspan> velocity v</tspan></text>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12"><tspan x="700" y="262.0">h = q″ / (T<tspan baseline-shift="sub" font-size="75%">s</tspan> − T<tspan baseline-shift="sub" font-size="75%">m</tspan>) · Nu = h D<tspan baseline-shift="sub" font-size="75%">h</tspan> / k</tspan></text></svg></div></figure>
   <div class="eq">\[ h=\frac{\mathrm{Nu}\,k}{D_h} \qquad \mathrm{Re}=\frac{\rho\,v\,D_h}{\mu} \qquad \mathrm{Pr}=\frac{\mu\,c_p}{k} \qquad D_h=\frac{4A_c}{P_\mathrm{wet}} \qquad D_{h,\mathrm{rect}}=\frac{2\,w\,H}{w+H} \]
 <small>where \(h\) is the heat transfer coefficient (W/m²·K), \(v\) mean velocity (m/s), \(\mu\) dynamic viscosity (Pa·s), \(A_c\) flow cross-section (m²), \(P_\mathrm{wet}\) wetted perimeter (m), and \(w\), \(H\) the width and height of a rectangular channel. <span class="src">Source: standard definitions; Bergman et al.; Shah &amp; London (1978).</span></small></div>
 
@@ -1494,6 +1568,41 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <section id="fins" data-t="Extended surfaces">
   <h2>Extended surfaces</h2>
   <p class="sub">Fins multiply wetted area; their efficiency decides how much of that area actually works.</p>
+  <h3>Background</h3>
+  <p>Almost every liquid cold plate is a finned surface. Fins add wetted area so that a modest heat transfer coefficient can still remove a large heat load from a small footprint, but a fin is only useful while it stays close to the base temperature. Conduction along the fin and convection from its sides compete: a thin, tall fin in a high-h coolant cools faster than heat can reach its tip, and the upper part contributes little. Fin efficiency captures this trade-off in one number. In cold plates the fins are the channel walls, so fin thickness, height and pitch also set the channel width, the flow area and the pressure drop; fin design is therefore always a thermal–hydraulic optimization, treated in detail in chapters 5.2 to 5.6.</p>
+
+  <figure class="fig"><figcaption><span class="fno"></span>Fin-field geometry and symbols<small>Cross-section perpendicular to the flow, with the symbols used in this chapter and chapter 5.2. Not to scale.</small></figcaption><div class="plot"><svg class="dia" viewBox="0 0 900 300" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif" font-size="12" role="img" aria-label="Cross-section of a fin field with channel width, fin thickness, fin height, pitch and base thickness"><title>Cross-section of a fin field with channel width, fin thickness, fin height, pitch and base thickness</title><defs><marker id="m16d" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs><rect x="80" y="230" width="520" height="34" fill="var(--s4)" opacity=".55"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11.5"><tspan x="340" y="252.0">base, thickness t<tspan baseline-shift="sub" font-size="75%">b</tspan></tspan></text>
+<rect x="100" y="70" width="30" height="160" fill="var(--s4)" opacity=".55"/>
+<rect x="130" y="70" width="70" height="160" fill="var(--accent-soft)"/>
+<rect x="200" y="70" width="30" height="160" fill="var(--s4)" opacity=".55"/>
+<rect x="230" y="70" width="70" height="160" fill="var(--accent-soft)"/>
+<rect x="300" y="70" width="30" height="160" fill="var(--s4)" opacity=".55"/>
+<rect x="330" y="70" width="70" height="160" fill="var(--accent-soft)"/>
+<rect x="400" y="70" width="30" height="160" fill="var(--s4)" opacity=".55"/>
+<rect x="430" y="70" width="70" height="160" fill="var(--accent-soft)"/>
+<rect x="500" y="70" width="30" height="160" fill="var(--s4)" opacity=".55"/>
+<rect x="530" y="70" width="70" height="160" fill="var(--accent-soft)"/>
+<rect x="600" y="70" width="30" height="160" fill="var(--s4)" opacity=".55"/>
+<rect x="80" y="56" width="520" height="14" fill="var(--rule)"/>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="340" y="50.0">cover or manifold (adiabatic tip)</tspan></text>
+<path d="M130 290 L200 290" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16d)"/>
+<path d="M200 290 L130 290" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16d)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11.5" font-style="italic"><tspan x="165" y="284.0">w<tspan baseline-shift="sub" font-size="75%">c</tspan></tspan></text>
+<text fill="var(--ink)" text-anchor="middle" font-size="11.5" font-style="italic"><tspan x="115" y="44.0">w<tspan baseline-shift="sub" font-size="75%">w</tspan></tspan></text>
+<path d="M620 70 L620 230" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16d)"/>
+<path d="M620 230 L620 70" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16d)"/>
+<text fill="var(--ink)" font-size="12" font-style="italic"><tspan x="632" y="150.0">H<tspan baseline-shift="sub" font-size="75%">c</tspan></tspan></text>
+<text fill="var(--ink)" text-anchor="middle" font-size="11"><tspan x="150" y="268.0">p = w<tspan baseline-shift="sub" font-size="75%">c</tspan> + w<tspan baseline-shift="sub" font-size="75%">w</tspan></tspan></text>
+<path d="M340 296 L340 268" fill="none" stroke="var(--return)" stroke-width="2" marker-end="url(#m16d)"/>
+<text fill="var(--ink)" font-weight="600" font-size="12"><tspan x="700" y="92.0">Fin equation</tspan></text>
+<text fill="var(--ink)" font-size="11"><tspan x="700" y="114.0">θ = T − T<tspan baseline-shift="sub" font-size="75%">f</tspan> decays from base to tip</tspan></text>
+<text fill="var(--ink)" font-size="11"><tspan x="700" y="134.0">m = √(hP / kA<tspan baseline-shift="sub" font-size="75%">c</tspan>) ≈ √(2h / k w<tspan baseline-shift="sub" font-size="75%">w</tspan>)</tspan></text>
+<text fill="var(--ink)" font-size="11"><tspan x="700" y="154.0">η<tspan baseline-shift="sub" font-size="75%">f</tspan> = tanh(mL<tspan baseline-shift="sub" font-size="75%">c</tspan>) / (mL<tspan baseline-shift="sub" font-size="75%">c</tspan>)</tspan></text>
+<text fill="var(--ink)" font-size="11"><tspan x="700" y="174.0">L<tspan baseline-shift="sub" font-size="75%">c</tspan> = H<tspan baseline-shift="sub" font-size="75%">c</tspan> + w<tspan baseline-shift="sub" font-size="75%">w</tspan>/2 (or H<tspan baseline-shift="sub" font-size="75%">c</tspan>/2 if heated</tspan></text>
+<text fill="var(--ink)" font-size="11"><tspan x="700" y="190.0">from both ends)</tspan></text>
+<text fill="var(--muted)" font-size="10.5"><tspan x="700" y="214.0">channels carry the coolant;</tspan></text>
+<text fill="var(--muted)" font-size="10.5"><tspan x="700" y="230.0">heat enters from below</tspan></text></svg></div></figure>
   <div class="eq">\[ \frac{d^{2}\theta}{dx^{2}}-m^{2}\theta=0 \qquad m=\sqrt{\frac{hP}{kA_c}}\approx\sqrt{\frac{2h}{k\,t}} \qquad \eta_f=\frac{\tanh(mL_c)}{mL_c} \qquad L_c=L+\frac{t}{2} \]
 \[ \eta_o=1-\frac{A_f}{A_\mathrm{tot}}\left(1-\eta_f\right) \]\[ R_\mathrm{conv}=\frac{1}{\eta_o\,h\,A_\mathrm{tot}} \]
 <small>where \(\theta=T-T_f\) is the excess temperature along the fin, \(P\) and \(A_c\) the fin perimeter and cross-section, \(t\) fin thickness, \(L\) fin height, \(L_c\) corrected height for an adiabatic tip, \(\eta_f\) fin efficiency, \(\eta_o\) overall surface efficiency, and \(A_f\), \(A_\mathrm{tot}\) fin and total wetted areas. <span class="src">Source: Kraus, Aziz &amp; Welty (2001); Bergman et al.</span></small></div>
@@ -1516,7 +1625,33 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <section id="jets" data-t="Jet impingement">
   <h2>Jet impingement</h2>
   <p class="sub">The highest single-phase heat transfer coefficients, placed exactly where the heat is.</p>
+  <h3>Background</h3>
+  <p>Impingement turns the boundary-layer problem around: instead of letting a boundary layer grow along a surface, a jet strikes the surface head-on and renews the fluid at the wall. The thin stagnation layer under the jet gives the highest single-phase heat transfer coefficients available, which is why jets are used for hot spots, laser diodes and the highest-flux cold plates. The price is pressure drop through small orifices, sensitivity to clogging and erosion, and the spent fluid that must be removed without disturbing neighbouring jets. Jets are rarely used alone in data center cold plates; they appear as jet-assisted manifolds or impingement zones over the hottest dies, combined with channels elsewhere.</p>
+
   <p>A jet striking a surface produces a thin stagnation boundary layer with very high h directly under the jet, decaying in the wall-jet region outward. In arrays, spent fluid from upstream jets crosses later jets and degrades them, so good designs remove the spent fluid between jets (effusion or interleaved returns). The Azarifar et al. (2024) review reports manifold micro-jet impingement reaching about 25 W/cm²K (250,000 W/m²K), the highest of the direct liquid approaches surveyed.</p>
+  <figure class="fig"><figcaption><span class="fno"></span>Jet geometry and symbols<small>The quantities in the stagnation and Martin correlations below: nozzle diameter d, nozzle-to-surface distance H and the radius r each jet serves. Schematic.</small></figcaption><div class="plot"><svg class="dia" viewBox="0 0 900 270" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif" font-size="12" role="img" aria-label="Geometry of a submerged round jet impinging on a heated surface"><title>Geometry of a submerged round jet impinging on a heated surface</title><defs><marker id="m16f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs><rect x="380" y="20" width="140" height="40" fill="var(--s4)" opacity=".5"/>
+<rect x="430" y="60" width="40" height="40" fill="var(--s4)" opacity=".5"/>
+<text fill="var(--muted)" font-size="10.5"><tspan x="530" y="44.0">nozzle plate</tspan></text>
+<path d="M435 100 L430 200 M465 100 L470 200" stroke="var(--supply)" stroke-width="2" fill="none" opacity=".7"/>
+<path d="M450 104 L450 196" fill="none" stroke="var(--supply)" stroke-width="3" marker-end="url(#m16f)"/>
+<rect x="120" y="210" width="660" height="18" fill="var(--return)" opacity=".55"/>
+<text fill="var(--return)" text-anchor="middle" font-size="11"><tspan x="450" y="250.0">heated surface</tspan></text>
+<path d="M440 200 Q 380 205 230 204" fill="none" stroke="var(--supply)" stroke-width="2"/><path d="M460 200 Q 520 205 670 204" fill="none" stroke="var(--supply)" stroke-width="2"/>
+<path d="M260 204 L230 204" fill="none" stroke="var(--supply)" stroke-width="2" marker-end="url(#m16f)"/>
+<path d="M640 204 L670 204" fill="none" stroke="var(--supply)" stroke-width="2" marker-end="url(#m16f)"/>
+<ellipse cx="450" cy="203" rx="34" ry="8" fill="var(--accent)" opacity=".25"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="10.5"><tspan x="450" y="180.0">stagnation zone</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="300" y="192.0">wall jet</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="600" y="192.0">wall jet</tspan></text>
+<path d="M430 80 L470 80" fill="none" stroke="var(--muted)" stroke-width="1.5"/>
+<text fill="var(--ink)" font-size="12" font-style="italic"><tspan x="480" y="84.0">d</tspan></text>
+<path d="M360 100 L360 208" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16f)"/>
+<path d="M360 208 L360 100" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16f)"/>
+<text fill="var(--ink)" text-anchor="end" font-size="12" font-style="italic"><tspan x="348" y="158.0">H</tspan></text>
+<path d="M450 262 L690 262" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16f)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11"><tspan x="570" y="258.0">r (radius served)</tspan></text>
+<text fill="var(--ink)" font-weight="600" font-size="12"><tspan x="150" y="60.0">Re<tspan baseline-shift="sub" font-size="75%">d</tspan> = ρ v<tspan baseline-shift="sub" font-size="75%">j</tspan> d / μ</tspan></text>
+<text fill="var(--muted)" font-size="10.5"><tspan x="150" y="80.0">v<tspan baseline-shift="sub" font-size="75%">j</tspan>: jet exit velocity</tspan></text></svg></div></figure>
   <div class="eq">\[ \mathrm{Nu}_d=\frac{h\,d}{k}=0.745\,\mathrm{Re}_d^{1/2}\,\mathrm{Pr}^{1/3} \]\[ \mathrm{Re}_d=\frac{\rho\,v_j\,d}{\mu} \]
 <small>where \(d\) is jet diameter and \(v_j\) jet velocity. Stagnation zone of a laminar free-surface circular liquid jet, Pr &gt; 3. Submerged jets and arrays need geometry-specific correlations (Martin 1977) or CFD. <span class="src">Source: Liu, Lienhard &amp; Lombara (1991).</span></small></div>
   <figure class="fig"><figcaption><span class="fno"></span>Stagnation heat transfer coefficient versus jet velocity<small>PG25 at 40 °C. Smaller orifices give higher h at the same velocity (h ∝ v<sup>1/2</sup> d<sup>−1/2</sup>) but clog and erode more easily.</small></figcaption><div id="f-jet"></div></figure>
@@ -1740,6 +1875,9 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <section id="transient" data-t="Transients &amp; ride-through">
   <h2>Transients &amp; ride-through</h2>
   <p class="sub">How fast things heat up when flow or facility water is lost.</p>
+  <h3>Background</h3>
+  <p>Steady-state design sets the temperatures for normal operation; transient analysis decides what happens when something changes. Pumps trip, valves stick, facility water is lost, and accelerators step from idle to full power in milliseconds. The thermal masses involved range from a few hundred joules per kelvin for a cold plate to megajoules for a whole loop, so time scales range from seconds to minutes. Knowing these time scales sets how fast redundancy must respond, how big buffer tanks should be and where the IT's own throttling is the last line of defense.</p>
+
   <div class="eq">\[ \frac{dT}{dt}=\frac{P-Q_\mathrm{removed}}{\sum_i m_i\,c_{p,i}} \]
 <small>where the sum runs over the thermal masses that heat together (plate metal, fluid inventory). Copper 0.385 kJ/kg·K, PG25 ≈ 3.9 kJ/kg·K. A GPU cold plate holds roughly 0.3–0.6 kJ/K including its fluid; at 1.2 kW with no flow it heats at 2–4 K/s. <span class="src">Source: lumped capacitance method; Bergman et al.</span></small></div>
   <figure class="fig"><figcaption><span class="fno"></span>Cold plate surface temperature after a pump trip (illustrative)<small>Lumped model: 1.2 kW, 500 J/K, coolant 40 °C, flow coasting down with a 1.5 s time constant at t = 0. A standby pump restoring flow by 5 s keeps temperatures within limits; GPU throttling at 85 °C caps the rise; with neither, the device reaches its shutdown limit in seconds.</small></figcaption><div id="f-trans"></div></figure>
@@ -1956,6 +2094,22 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <section id="hydraulics" data-t="Hydraulics &amp; pumps">
   <h2>Hydraulics &amp; pumps</h2>
   <p class="sub">Pressure drop sets pump size and pump energy.</p>
+  <figure class="fig"><figcaption><span class="fno"></span>Where the pressure-drop terms come from<small>The straight run gives the friction (major) term and every fitting adds a K-loss (minor) term, both proportional to the velocity head ρv²/2. K range typical of Idelchik (2008); schematic.</small></figcaption><div class="plot"><svg class="dia" viewBox="0 0 900 220" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif" font-size="12" role="img" aria-label="Pipe segment with friction and fitting losses for the Darcy–Weisbach equation"><title>Pipe segment with friction and fitting losses for the Darcy–Weisbach equation</title><defs><marker id="m16g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs><rect x="60" y="80" width="420" height="50" fill="var(--accent-soft)" stroke="var(--ink)"/>
+<path d="M480 80 L560 80 Q600 80 600 120 L600 200 L550 200 L550 130 Q550 130 520 130 L480 130 Z" fill="var(--accent-soft)" stroke="var(--ink)"/>
+<path d="M90 105 L200 105" fill="none" stroke="var(--supply)" stroke-width="2.5" marker-end="url(#m16g)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="12" font-style="italic"><tspan x="145" y="98.0">v</tspan></text>
+<path d="M60 150 L480 150" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16g)"/>
+<path d="M480 150 L60 150" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16g)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11.5"><tspan x="270" y="168.0">L (straight length): ΔP<tspan baseline-shift="sub" font-size="75%">major</tspan> = f<tspan baseline-shift="sub" font-size="75%">D</tspan> (L/D) ρv²/2</tspan></text>
+<path d="M40 80 L40 130" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16g)"/>
+<path d="M40 130 L40 80" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16g)"/>
+<text fill="var(--ink)" text-anchor="end" font-size="12" font-style="italic"><tspan x="30" y="110.0">D</tspan></text>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12"><tspan x="70" y="66.0">P₁</tspan></text>
+<line x1="70" y1="70" x2="70" y2="80" stroke="var(--ink)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12"><tspan x="575" y="214.0">P₂</tspan></text>
+<text fill="var(--ink)" font-size="11.5"><tspan x="640" y="110.0">elbow: K ≈ 0.3–0.9</tspan></text>
+<text fill="var(--ink)" font-size="11.5"><tspan x="640" y="130.0">valves, QDs, tees: ΣK ρv²/2</tspan></text>
+<text fill="var(--ink)" font-weight="600" font-size="12"><tspan x="640" y="156.0">P₁ − P₂ = ΔP<tspan baseline-shift="sub" font-size="75%">major</tspan> + ΔP<tspan baseline-shift="sub" font-size="75%">minor</tspan></tspan></text></svg></div></figure>
   <div class="eq">\[ \Delta P_\mathrm{major}=f_D\,\frac{L}{D}\,\frac{\rho v^{2}}{2} \]\[ \Delta P_\mathrm{minor}=\sum K\,\frac{\rho v^{2}}{2} \]\[ \Delta P_\mathrm{valve}\,[\mathrm{bar}]=\mathrm{SG}\left(\frac{Q\,[\mathrm{m^3/h}]}{K_v}\right)^{2} \]
 \[ f_D=\frac{64}{\mathrm{Re}}\ \ \text{(laminar)} \]\[ \frac{1}{\sqrt{f_D}}=-1.8\,\log_{10}\!\left[\left(\frac{\varepsilon/D}{3.7}\right)^{1.11}+\frac{6.9}{\mathrm{Re}}\right]\ \ \text{(turbulent)} \]
 <small>where \(L\), \(D\) are pipe length and inner diameter, \(K\) a fitting loss coefficient, SG specific gravity, \(K_v\) the valve flow coefficient (\(K_v=0.865\,C_v\)) and \(\varepsilon\) wall roughness (drawn copper and stainless ≈ 0.0015 mm). <span class="src">Sources: Darcy–Weisbach equation; Haaland (1983), an explicit form of Colebrook (1939); \(K\) values from Idelchik (2008); valve sizing per IEC 60534.</span></small></div>
@@ -2019,6 +2173,9 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <section id="manifolds" data-t="Flow distribution in rack manifolds">
   <h2>Flow distribution in rack manifolds</h2>
   <p class="sub">Every tray must get its design flow, from the first to the last.</p>
+  <h3>Background</h3>
+  <p>Inside a rack, coolant is distributed from vertical supply and return headers to every tray through quick disconnects and hoses. Each tray is a parallel branch, and branches nearer the inlet see a larger pressure difference unless the headers are sized so that their own losses are small. The question this chapter answers is how large the headers must be, and which layout keeps flows even, so that the top and bottom trays receive the flow they were designed for without balancing valves on every branch.</p>
+
   <p>Along a dividing (supply) header, friction lowers pressure while the slowing flow recovers some static pressure (momentum effect). Along a combining (return) header, both effects lower pressure toward the outlet. The branch flow follows the local supply-minus-return pressure difference. Bajura (1971) and Bajura &amp; Jones (1976) give the classical analytical models; network solvers or CFD handle real geometry.</p>
   <figure class="fig"><figcaption><span class="fno"></span>Branch flow across an 18-tray rack manifold<small>Friction-only network model with quadratic header and branch losses. Move the slider to change header loss relative to tray loss. Reverse return stays far more uniform; direct return starves the far end. The momentum recovery effect is neglected, which is conservative for supply headers.</small></figcaption>
     <div class="figctl"><div class="field"><label for="fmr">Header ΔP ÷ tray ΔP <output id="fmro"></output></label><input id="fmr" type="range" min="0.02" max="1" step="0.01" value="0.3"></div></div>
@@ -2094,6 +2251,40 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <section id="network" data-t="Flow networks &amp; control valves">
   <h2>Flow networks &amp; control valves</h2>
   <p class="sub">Racks, rows and plants are pipe networks. The same two laws that govern circuits govern them.</p>
+  <h3>Background</h3>
+  <p>A cooling loop is a network of hydraulic resistances: pipes, valves, filters, quick disconnects, cold plates and heat exchangers, connected in series and in parallel and driven by pumps. The same laws that solve electrical circuits apply, with the difference that most elements are non-linear (pressure drop grows with flow squared in turbulent elements). Network analysis predicts how flow divides between branches, what happens when a valve closes or a rack is added, and where balancing is needed. Small loops can be solved by hand with the equations below; facility-scale networks use the same equations in a solver.</p>
+
+  <figure class="fig"><figcaption><span class="fno"></span>A loop as a hydraulic network<small>The elements, nodes and loops that the network equations below solve for. Schematic.</small></figcaption><div class="plot"><svg class="dia" viewBox="0 0 900 260" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif" font-size="12" role="img" aria-label="Hydraulic network with a pump, series elements and parallel branches"><title>Hydraulic network with a pump, series elements and parallel branches</title><defs><marker id="m16j" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs><rect x="30" y="100" width="110" height="60" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11.5"><tspan x="85.0" y="124.2">Pump</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="85.0" y="139.5">ΔP = f(Q, N)</tspan></text>
+<path d="M140 130 L200 130" fill="none" stroke="var(--supply)" stroke-width="2.5" marker-end="url(#m16j)"/>
+<rect x="200" y="105" width="100" height="50" rx="8" fill="var(--sunken)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11.5"><tspan x="250.0" y="134.0">Filter K₁</tspan></text>
+<path d="M300 130 L360 130" fill="none" stroke="var(--supply)" stroke-width="2.5" marker-end="url(#m16j)"/>
+<circle cx="364" cy="130" r="6" fill="var(--supply)"/>
+<text fill="var(--ink)" text-anchor="end" font-size="10.5"><tspan x="354" y="122.0">node A</tspan></text>
+<path d="M364 130 L364 50 L440 50" fill="none" stroke="var(--supply)" stroke-width="2" marker-end="url(#m16j)"/>
+<rect x="440" y="28" width="150" height="44" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11"><tspan x="515.0" y="44.2">Branch K<tspan baseline-shift="sub" font-size="75%">2</tspan></tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="515.0" y="59.2">Q<tspan baseline-shift="sub" font-size="75%">2</tspan></tspan></text>
+<path d="M590 50 L670 50 L670 130" fill="none" stroke="var(--return)" stroke-width="2"/>
+<path d="M364 130 L364 130 L440 130" fill="none" stroke="var(--supply)" stroke-width="2" marker-end="url(#m16j)"/>
+<rect x="440" y="108" width="150" height="44" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11"><tspan x="515.0" y="124.2">Branch K<tspan baseline-shift="sub" font-size="75%">3</tspan></tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="515.0" y="139.2">Q<tspan baseline-shift="sub" font-size="75%">3</tspan></tspan></text>
+<path d="M590 130 L670 130 L670 130" fill="none" stroke="var(--return)" stroke-width="2"/>
+<path d="M364 130 L364 210 L440 210" fill="none" stroke="var(--supply)" stroke-width="2" marker-end="url(#m16j)"/>
+<rect x="440" y="188" width="150" height="44" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11"><tspan x="515.0" y="204.2">Branch K<tspan baseline-shift="sub" font-size="75%">4</tspan></tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="515.0" y="219.2">Q<tspan baseline-shift="sub" font-size="75%">4</tspan></tspan></text>
+<path d="M590 210 L670 210 L670 130" fill="none" stroke="var(--return)" stroke-width="2"/>
+<circle cx="670" cy="130" r="6" fill="var(--return)"/>
+<text fill="var(--ink)" font-size="10.5"><tspan x="676" y="116.0">node B</tspan></text>
+<path d="M676 130 L740 130" fill="none" stroke="var(--return)" stroke-width="2.5" marker-end="url(#m16j)"/>
+<rect x="740" y="105" width="130" height="50" rx="8" fill="var(--sunken)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11.5"><tspan x="805.0" y="134.0">CDU HX K₅</tspan></text>
+<path d="M805 155 L805 240 L85 240 L85 163" fill="none" stroke="var(--return)" stroke-width="2.5" marker-end="url(#m16j)"/>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="450" y="254.0">Series: K adds. Parallel: same ΔP across A–B, flows split so Σ Q = Q<tspan baseline-shift="sub" font-size="75%">total</tspan>.</tspan></text></svg></div></figure>
   <div class="eq">\[ \Delta P_e=K_e\,Q\,|Q|^{\,n-1} \qquad K_\mathrm{series}=\sum_i K_i \qquad K_\mathrm{parallel}^{-1/2}=\sum_i K_i^{-1/2}\ \ (n=2) \]
 \[ \sum_\mathrm{node}Q=0 \qquad \sum_\mathrm{loop}\Delta P=0 \qquad \delta Q=-\frac{\sum K\,Q\,|Q|^{\,n-1}}{n\sum K\,|Q|^{\,n-1}} \]
 <small>where \(K_e\) is the hydraulic resistance of an element, \(n\approx1\) for laminar and 1.75–2 for turbulent elements, and \(\delta Q\) the Hardy Cross flow correction applied around each loop until the sums vanish. Modern solvers apply Newton's method to the full node–loop system; pumps enter as negative resistances with their curve \(\Delta P=f(Q,N)\). <span class="src">Source: Cross (1936).</span></small></div>
@@ -2334,6 +2525,9 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <section id="materials" data-t="Materials compatibility">
   <h2>Materials compatibility</h2>
   <p class="sub">General guidance. Every wetted material must still be qualified with the specific fluid.</p>
+  <h3>Background</h3>
+  <p>Every material wetted by the coolant takes part in its chemistry. Metals corrode or release ions, elastomers swell or leach plasticizers, and polymers can crack under stress in contact with glycols or oils. A loop typically contains copper cold plates, stainless steel piping, brass or nickel-plated fittings, EPDM or FKM seals and polymer hoses, so compatibility must be checked for every pair of material and fluid, and for galvanic pairs between metals. The matrix and table below summarize the usual ratings; any material not listed, or any new fluid, needs a soak test before use.</p>
+
   <figure class="fig"><figcaption><span class="fno"></span>Compatibility at a glance<small>The table below drawn as a matrix; colour and symbol both carry the rating. Source: this chapter.</small></figcaption><div class="plot"><svg class="dia" viewBox="0 0 900 470" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif" font-size="12" role="img" aria-label="Wetted-material compatibility matrix for four coolant families"><title>Wetted-material compatibility matrix for four coolant families</title><defs><marker id="m14b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs><text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11.5"><tspan x="305.0" y="44.0">Water (inhibited)</tspan></text>
 <text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11.5"><tspan x="455.0" y="44.0">PG25 / EG25</tspan></text>
 <text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11.5"><tspan x="605.0" y="44.0">Hydrocarbon oil</tspan></text>
@@ -2552,6 +2746,55 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
   <p class="sub">The complete first-principles model behind Calculator C2, step by step, with typical design ranges.</p>
 
   <h3>1 · Geometry</h3>
+  <figure class="fig"><figcaption><span class="fno"></span>Flow-path layouts in plan view<small>The three feed arrangements behind n_p and L_p in the geometry equations below. Schematic.</small></figcaption><div class="plot"><svg class="dia" viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif" font-size="12" role="img" aria-label="Top view of a cold plate fin field: single pass, split flow and manifold feeds"><title>Top view of a cold plate fin field: single pass, split flow and manifold feeds</title><defs><marker id="m16e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs><text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12"><tspan x="150.0" y="30.0">Single pass, n<tspan baseline-shift="sub" font-size="75%">p</tspan> = 1</tspan></text>
+<rect x="20" y="60" width="260" height="160" fill="var(--accent-soft)" stroke="var(--ink)"/>
+<line x1="26" y1="78" x2="274" y2="78" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="26" y1="96" x2="274" y2="96" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="26" y1="113" x2="274" y2="113" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="26" y1="131" x2="274" y2="131" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="26" y1="149" x2="274" y2="149" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="26" y1="167" x2="274" y2="167" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="26" y1="184" x2="274" y2="184" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="26" y1="202" x2="274" y2="202" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<path d="M30 242 L270 242" fill="none" stroke="var(--supply)" stroke-width="2.5" marker-end="url(#m16e)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11.5"><tspan x="150.0" y="262.0">L<tspan baseline-shift="sub" font-size="75%">p</tspan> = L</tspan></text>
+<text fill="var(--ink)" text-anchor="end" font-size="11" font-style="italic"><tspan x="16" y="140.0">W</tspan></text>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12"><tspan x="450.0" y="30.0">Split flow, n<tspan baseline-shift="sub" font-size="75%">p</tspan> = 2</tspan></text>
+<rect x="320" y="60" width="260" height="160" fill="var(--accent-soft)" stroke="var(--ink)"/>
+<line x1="326" y1="78" x2="574" y2="78" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="326" y1="96" x2="574" y2="96" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="326" y1="113" x2="574" y2="113" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="326" y1="131" x2="574" y2="131" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="326" y1="149" x2="574" y2="149" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="326" y1="167" x2="574" y2="167" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="326" y1="184" x2="574" y2="184" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="326" y1="202" x2="574" y2="202" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<rect x="442.0" y="60" width="16" height="160" fill="var(--supply)" opacity=".5"/>
+<path d="M450.0 242 L330 242" fill="none" stroke="var(--supply)" stroke-width="2.5" marker-end="url(#m16e)"/>
+<path d="M450.0 242 L570 242" fill="none" stroke="var(--supply)" stroke-width="2.5" marker-end="url(#m16e)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11.5"><tspan x="450.0" y="262.0">L<tspan baseline-shift="sub" font-size="75%">p</tspan> = L / 2</tspan></text>
+<text fill="var(--ink)" text-anchor="end" font-size="11" font-style="italic"><tspan x="316" y="140.0">W</tspan></text>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="12"><tspan x="750.0" y="30.0">Manifold, n<tspan baseline-shift="sub" font-size="75%">p</tspan> = 2n<tspan baseline-shift="sub" font-size="75%">m</tspan></tspan></text>
+<rect x="620" y="60" width="260" height="160" fill="var(--accent-soft)" stroke="var(--ink)"/>
+<line x1="626" y1="78" x2="874" y2="78" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="626" y1="96" x2="874" y2="96" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="626" y1="113" x2="874" y2="113" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="626" y1="131" x2="874" y2="131" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="626" y1="149" x2="874" y2="149" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="626" y1="167" x2="874" y2="167" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="626" y1="184" x2="874" y2="184" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<line x1="626" y1="202" x2="874" y2="202" stroke="var(--s4)" stroke-width="2" opacity=".7"/>
+<rect x="640" y="60" width="12" height="160" fill="var(--supply)" opacity=".5"/>
+<rect x="672" y="60" width="12" height="160" fill="var(--return)" opacity=".5"/>
+<rect x="704" y="60" width="12" height="160" fill="var(--supply)" opacity=".5"/>
+<rect x="736" y="60" width="12" height="160" fill="var(--return)" opacity=".5"/>
+<rect x="768" y="60" width="12" height="160" fill="var(--supply)" opacity=".5"/>
+<rect x="800" y="60" width="12" height="160" fill="var(--return)" opacity=".5"/>
+<rect x="832" y="60" width="12" height="160" fill="var(--supply)" opacity=".5"/>
+<rect x="864" y="60" width="12" height="160" fill="var(--return)" opacity=".5"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11.5"><tspan x="750.0" y="262.0">L<tspan baseline-shift="sub" font-size="75%">p</tspan> = L / n<tspan baseline-shift="sub" font-size="75%">p</tspan> (≈ half a manifold pitch)</tspan></text>
+<text fill="var(--ink)" text-anchor="end" font-size="11" font-style="italic"><tspan x="616" y="140.0">W</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="450" y="276.0">Channels run left–right (length L, width of field W); blue = inlet, orange = outlet slots. Shorter paths cut ΔP roughly as 1/n<tspan baseline-shift="sub" font-size="75%">p</tspan>².</tspan></text></svg></div></figure>
   <div class="eq">\[ p=w_c+w_w \qquad N=\left\lfloor\frac{W}{p}\right\rfloor \qquad \varepsilon=\frac{w_c}{p} \qquad \alpha=\frac{\min(w_c,H_c)}{\max(w_c,H_c)} \]
 \[ D_h=\frac{2\,w_c\,H_c}{w_c+H_c} \qquad A_f=N\,w_c\,H_c \qquad A_b=W\,L \qquad L_p=\frac{L}{n_p} \]
 <small>where \(w_c\) is channel width, \(w_w\) fin (wall) thickness, \(H_c\) fin height, \(p\) pitch, \(N\) number of channels, \(\varepsilon\) porosity, \(\alpha\) channel aspect ratio, \(W\) fin-field width, \(L\) fin-field length in the flow direction, \(A_f\) flow area, \(A_b\) footprint, \(n_p\) the number of parallel flow paths (1 end-to-end, 2 split-flow, 4–20 manifold designs) and \(L_p\) the length of each path. <span class="src">Source: geometry definitions after Tuckerman &amp; Pease (1981) and Knight et al. (1992).</span></small></div>
@@ -4062,6 +4305,9 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <section id="hx" data-t="Heat exchangers">
   <h2>Heat exchangers</h2>
   <p class="sub">Every CDU and immersion tank is built around one.</p>
+  <h3>Background</h3>
+  <p>Heat exchangers sit at every interface in a liquid-cooled facility: between the technology cooling loop and facility water in the CDU, between facility water and outdoor air, and between the data center and any heat-reuse customer. Each one costs temperature. The approach temperature of the CDU heat exchanger adds directly to the stack-up between chip and ambient, so choosing a 2 K instead of a 5 K approach can decide whether a site runs without chillers. Plate heat exchangers dominate because they achieve small approaches in compact volumes; their weakness is sensitivity to fouling, covered below.</p>
+
   <div class="tbl"><table>
     <thead><tr><th>Type</th><th>Typical U, water–water (W/m²K)</th><th>Strengths</th><th>Limits</th></tr></thead>
     <tbody>
@@ -4073,6 +4319,22 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
     </tbody>
   </table></div>
   <h3>Fouling margin</h3>
+  <figure class="fig"><figcaption><span class="fno"></span>Counterflow temperatures and the approach<small>CDU approach = TCS supply − FWS supply, the temperature gap at the cold end. Smaller approach means more area (equations below). Schematic profiles.</small></figcaption><div class="plot"><svg class="dia" viewBox="0 0 900 280" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif" font-size="12" role="img" aria-label="Temperature profiles along a counterflow heat exchanger with approach temperatures"><title>Temperature profiles along a counterflow heat exchanger with approach temperatures</title><defs><marker id="m16h" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs><line x1="210" y1="240" x2="720" y2="240" stroke="var(--muted)"/><line x1="210" y1="240" x2="210" y2="40" stroke="var(--muted)"/>
+<text fill="var(--muted)" font-size="10.5"><tspan x="214" y="256.0">position along exchanger</tspan></text>
+<text fill="var(--ink)" text-anchor="end" font-size="12" font-style="italic"><tspan x="200" y="46.0">T</tspan></text>
+<path d="M210 70 C 440 95, 650 140, 720 170" fill="none" stroke="var(--return)" stroke-width="3"/>
+<path d="M210 110 C 440 140, 650 185, 720 205" fill="none" stroke="var(--supply)" stroke-width="3"/>
+<text fill="var(--return)" text-anchor="end" font-size="11"><tspan x="202" y="74.0">T<tspan baseline-shift="sub" font-size="75%">h,in</tspan> (TCS return)</tspan></text>
+<text fill="var(--return)" font-size="11"><tspan x="726" y="172.0">T<tspan baseline-shift="sub" font-size="75%">h,out</tspan> (TCS supply)</tspan></text>
+<text fill="var(--supply)" text-anchor="end" font-size="11"><tspan x="202" y="114.0">T<tspan baseline-shift="sub" font-size="75%">c,out</tspan> (FWS return)</tspan></text>
+<text fill="var(--supply)" font-size="11"><tspan x="726" y="210.0">T<tspan baseline-shift="sub" font-size="75%">c,in</tspan> (FWS supply)</tspan></text>
+<path d="M708 172 L708 203" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m16h)"/>
+<path d="M708 203 L708 172" fill="none" stroke="var(--ink)" stroke-width="1.5" marker-end="url(#m16h)"/>
+<text fill="var(--ink)" font-weight="600" font-size="11"><tspan x="726" y="232.0">approach (cold end)</tspan></text>
+<path d="M330 30 L510 30" fill="none" stroke="var(--return)" stroke-width="2" marker-end="url(#m16h)"/>
+<text fill="var(--return)" font-size="10.5"><tspan x="520" y="34.0">hot stream (TCS)</tspan></text>
+<path d="M630 268 L450 268" fill="none" stroke="var(--supply)" stroke-width="2" marker-end="url(#m16h)"/>
+<text fill="var(--supply)" font-size="10.5"><tspan x="640" y="272.0">cold stream (FWS)</tspan></text></svg></div></figure>
   <div class="eq">\[ \frac{1}{U_\mathrm{fouled}}=\frac{1}{U_\mathrm{clean}}+R_{f,\mathrm{hot}}+R_{f,\mathrm{cold}} \]
 <small>where \(U\) is the overall heat transfer coefficient and \(R_f\) the fouling resistance on each side (m²·K/W). A plate exchanger at \(U\) = 5,000 W/m²K with a combined fouling resistance of 0.0002 m²K/W drops to 2,500 W/m²K. Because plate units have such high clean \(U\), full TEMA fouling factors would double the size; practice is to add 10–25% surface margin and keep both sides clean. <span class="src">Sources: Shah &amp; Sekulić (2003); TEMA Standards.</span></small></div>
   <h3>Plate design trade-offs</h3>
@@ -4374,6 +4636,9 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <section id="rdhx" data-t="Rear-door &amp; hybrid cooling">
   <h2>Rear-door &amp; hybrid cooling</h2>
   <p class="sub">Liquid-cooled racks still emit heat to air. These devices catch it.</p>
+  <h3>Background</h3>
+  <p>Even a well-designed cold plate rack leaves 5–30% of its heat in the air: memory, power supplies, storage and network cards that are not on cold plates. At 100+ kW per rack that residual can exceed what a conventional room can absorb. Rear-door heat exchangers, in-row coolers and liquid-to-air sidecars bridge the gap. They also let liquid-cooled racks be added to air-cooled halls in stages. Their capacity depends on airflow, coil effectiveness and above all on the water temperature, so the warm-water strategy chosen for the cold plates has to be checked against the air-side equipment as well.</p>
+
   <figure class="fig"><figcaption><span class="fno"></span>Residual air heat per rack<small>Rack IT × (1 − capture ratio). The shaded band is roughly what conventional room air handles per rack (up to ~20 kW); above it, add rear-door heat exchangers or containment.</small></figcaption><div id="f-resid"></div></figure>
   <div class="tbl"><table>
     <thead><tr><th>Device</th><th>How it works</th><th>Typical capacity</th><th>Notes</th></tr></thead>
@@ -4474,6 +4739,9 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <section id="climate" data-t="Climate analysis &amp; free-cooling hours">
   <h2>Climate analysis &amp; free-cooling hours</h2>
   <p class="sub">The same design is chiller-free in one city and chiller-dependent in another.</p>
+  <h3>Background</h3>
+  <p>The facility water temperature a design allows decides how much of the year the plant can reject heat without compressors. Dry coolers can bring water to within a few kelvin of the outdoor dry-bulb temperature; evaporative towers approach the wet-bulb temperature, which is lower in dry climates. A warm-water design that is chiller-free in Stockholm may need trim chillers in Singapore. Climate analysis uses hourly weather data to count the hours above each threshold, sizes equipment for a design extreme, and estimates annual energy and water use. The equations and charts that follow connect the ASHRAE water classes to these outdoor limits.</p>
+
   <div class="eq">\[ T_\mathrm{FWS}\ \ge\ T_\mathrm{db}+\Delta T_\mathrm{dc} \]\[ T_\mathrm{FWS}\ \ge\ T_\mathrm{wb}+\Delta T_\mathrm{tower}+\Delta T_\mathrm{HX} \]
 \[ F_\mathrm{free}=\frac{\text{hours with } T_\mathrm{amb}\le T_\mathrm{limit}}{8760} \]\[ T_\mathrm{limit}=T_\mathrm{FWS}-\Delta T_\mathrm{approach} \]
 <small>where \(T_\mathrm{FWS}\) is the required facility water supply temperature, \(T_\mathrm{db}\) and \(T_\mathrm{wb}\) ambient dry- and wet-bulb temperatures, \(\Delta T_\mathrm{dc}\), \(\Delta T_\mathrm{tower}\), \(\Delta T_\mathrm{HX}\) the approaches of the dry cooler, tower and intermediate exchanger, and \(F_\mathrm{free}\) the free-cooling fraction of the year. Use hourly typical-meteorological-year data (bin method): size for the 0.4% or extreme design condition and estimate energy from the hourly distribution. <span class="src">Source: ASHRAE Handbook—Fundamentals (climatic design information).</span></small></div>
@@ -4492,6 +4760,9 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <section id="heatreuse" data-t="Heat reuse">
   <h2>Heat reuse</h2>
   <p class="sub">Warm-water cooling turns a waste stream into a heat source.</p>
+  <h3>Background</h3>
+  <p>A data center turns almost all of its electrical input into low-grade heat. With air cooling that heat leaves at 25–35 °C, too cool for most uses. Liquid cooling changes the picture because coolant can leave the racks at 45–60 °C, warm enough for building heating, low-temperature district heating and agriculture, and an efficient source for heat pumps where higher temperatures are needed. Whether reuse is practical depends less on technology than on proximity to a heat user, the match between supply and demand over the year, contracts and regulation. This chapter sets out the temperature levels, the heat-pump trade-off and the policy drivers that are making reuse a design requirement in Europe.</p>
+
   <p>With 45 °C TCS supply, return water leaves the racks near 55 °C and the facility side near 50 °C. That is warm enough to feed low-temperature heating networks directly and makes heat pumps very efficient when higher temperatures are needed.</p>
   <figure class="fig"><figcaption><span class="fno"></span>Heat pump COP versus delivery temperature<small>Estimated as 50% of Carnot with 3 K condenser and 5 K evaporator approaches. Warmer source water from liquid cooling roughly doubles COP compared with air-cooled exhaust heat at typical district heating temperatures.</small></figcaption><div id="f-hp"></div></figure>
   <div class="tbl"><table>
@@ -5237,6 +5508,9 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <section id="controls" data-t="Controls, monitoring &amp; alarms">
   <h2>Controls, monitoring &amp; alarms</h2>
   <p class="sub">What to measure, how to control it, and when to alarm.</p>
+  <h3>Background</h3>
+  <p>A liquid-cooling system is controlled at three levels: the CDU keeps the technology-loop supply temperature and pressure at setpoint, the facility plant keeps facility water within its band, and the IT equipment throttles when its own limits are reached. Most stability problems come from loops that are tuned too aggressively, valves that are oversized, or sensors placed where they see mixing delays. The sections below give the control structure, alarm levels and a simple, robust method for tuning the main supply-temperature loop from a site step test.</p>
+
   <h3>Control loops</h3>
   <ul class="tight">
     <li><b>Supply temperature:</b> PID on the facility-side valve (or FWS pump speed) holds TCS supply at setpoint</li>
@@ -5262,6 +5536,34 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
   <p class="caption">Suggested starting values; tune to the platform's thermal headroom and the CDU's response time.</p>
   <h3>Tuning the supply-temperature loop</h3>
   <p>The TCS supply loop behaves like a first-order process with dead time: the valve moves facility water, the heat exchanger and pipe volume delay and smooth the response, and the supply sensor sees it seconds later. A step test on site gives the three parameters, and simple rules then give a robust PI controller.</p>
+  <figure class="fig"><figcaption><span class="fno"></span>The control loop behind the tuning rules<small>Each block maps to a term in the equations below: K, τ and θ from a step test, K<sub>c</sub> and τ<sub>I</sub> from the SIMC rules, N from valve sizing. Schematic.</small></figcaption><div class="plot"><svg class="dia" viewBox="0 0 900 250" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif" font-size="12" role="img" aria-label="Block diagram of the supply-temperature feedback loop"><title>Block diagram of the supply-temperature feedback loop</title><defs><marker id="m16i" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs><circle cx="140" cy="100" r="16" fill="var(--surface)" stroke="var(--ink)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="700" font-size="13"><tspan x="140" y="105.0">Σ</tspan></text>
+<path d="M40 100 L121 100" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16i)"/>
+<text fill="var(--ink)" font-size="11"><tspan x="60" y="90.0">setpoint r</tspan></text>
+<rect x="190" y="70" width="160" height="60" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11.5"><tspan x="270.0" y="94.2">PI controller</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="270.0" y="109.5">K<tspan baseline-shift="sub" font-size="75%">c</tspan> (1 + 1/(τ<tspan baseline-shift="sub" font-size="75%">I</tspan> s))</tspan></text>
+<path d="M156 100 L187 100" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16i)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11" font-style="italic"><tspan x="170" y="92.0">e</tspan></text>
+<rect x="390" y="70" width="120" height="60" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11.5"><tspan x="450.0" y="94.2">Valve</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="450.0" y="109.5">authority N</tspan></text>
+<path d="M350 100 L387 100" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16i)"/>
+<text fill="var(--ink)" text-anchor="middle" font-size="11" font-style="italic"><tspan x="368" y="92.0">u</tspan></text>
+<rect x="550" y="70" width="170" height="60" rx="8" fill="var(--surface)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11.5"><tspan x="635.0" y="94.2">HX + piping</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="635.0" y="109.5">K e^(−θs) / (τs + 1)</tspan></text>
+<path d="M510 100 L547 100" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16i)"/>
+<path d="M720 100 L860 100" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16i)"/>
+<text fill="var(--ink)" text-anchor="end" font-size="11"><tspan x="850" y="90.0">supply T, y</tspan></text>
+<path d="M635 30 L635 67" fill="none" stroke="var(--return)" stroke-width="1.5" marker-end="url(#m16i)"/>
+<text fill="var(--return)" font-size="11"><tspan x="645" y="40.0">load disturbance d</tspan></text>
+<rect x="400" y="170" width="140" height="50" rx="8" fill="var(--sunken)" stroke="var(--rule)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="600" font-size="11.5"><tspan x="470.0" y="189.2">Sensor</tspan></text>
+<text fill="var(--muted)" text-anchor="middle" font-size="10.5"><tspan x="470.0" y="204.5">RTD + filter</tspan></text>
+<path d="M790 100 L790 195 L543 195" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16i)"/>
+<path d="M400 195 L140 195 L140 119" fill="none" stroke="var(--muted)" stroke-width="1.5" marker-end="url(#m16i)"/>
+<text fill="var(--ink)" text-anchor="middle" font-weight="700" font-size="14"><tspan x="150" y="140.0">−</tspan></text></svg></div></figure>
   <div class="eq">\[ G(s)=\frac{K\,e^{-\theta s}}{\tau s+1} \]\[ K_c=\frac{1}{K}\,\frac{\tau}{\tau_c+\theta},\qquad \tau_I=\min\!\left[\tau,\;4\left(\tau_c+\theta\right)\right] \]
 <small>where \(K\) is the process gain (K of supply temperature per % valve), \(\tau\) the time constant and \(\theta\) the dead time from a step test, \(K_c\) the controller gain, \(\tau_I\) the integral time, and \(\tau_c\) the desired closed-loop time constant. \(\tau_c=\theta\) gives tight control; \(\tau_c=3\theta\) is smoother and more tolerant of gain changes, for example when the HX fouls or flow changes with population. <span class="src">Source: Skogestad (2003), SIMC tuning rules.</span></small></div>
   <figure class="fig"><figcaption><span class="fno"></span>Supply-temperature response to a load step<small>Simulated FOPDT loop with τ = 60 s, θ = 10 s and a load step that would raise supply temperature by 2.5 K without control; SIMC tuning with τ<sub>c</sub> = θ and τ<sub>c</sub> = 3θ, and a controller with three times the tight gain for comparison. Illustrative parameters; take yours from a site step test.</small></figcaption><div id="f-pid"></div></figure>
@@ -5421,6 +5723,9 @@ header.cover .stats dt{color:var(--muted)!important;font-family:var(--f-mono);fo
 <section id="troubleshooting" data-t="Troubleshooting">
   <h2>Troubleshooting</h2>
   <p class="sub">Symptoms, likely causes, and what to check first.</p>
+  <h3>Background</h3>
+  <p>Most liquid-cooling problems announce themselves as a temperature alarm, but the cause can sit anywhere in the chain from die to dry cooler. Effective troubleshooting starts by asking how widespread the symptom is: one device points to its own plate, interface or branch; a whole rack points to shared filters, pumps or fluid condition; the whole loop points to the CDU or facility side. Comparing with the commissioning baseline at the same load and flow is the fastest way to separate a real change from normal variation. The flowchart and symptom table below follow that logic.</p>
+
   <figure class="fig"><figcaption><span class="fno"></span>Troubleshooting a temperature alarm<small>Paths built from the first three rows of the symptom table below; see the table for flow, chemistry and leak symptoms. Source: this chapter.</small></figcaption><div class="plot"><svg class="dia" viewBox="0 0 900 440" xmlns="http://www.w3.org/2000/svg" font-family="IBM Plex Sans, sans-serif" font-size="12" role="img" aria-label="Troubleshooting flow for a temperature alarm"><title>Troubleshooting flow for a temperature alarm</title><defs><marker id="m13g" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="var(--muted)"/></marker></defs><rect x="350" y="16" width="200" height="44" rx="8" fill="var(--accent-soft)" stroke="var(--rule)"/>
 <text fill="var(--ink)" text-anchor="middle" font-weight="600"><tspan x="450.0" y="42.0">Temperature alarm</tspan></text>
 <rect x="330" y="84" width="240" height="52" rx="8" fill="var(--accent-soft)" stroke="var(--rule)"/>
