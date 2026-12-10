@@ -11,11 +11,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Download the published handbook (revision r01)
+      - name: Download the published handbook (revision r01, with equation diagrams)
         run: |
           python3 - <<'PY'
           import urllib.request
-          url = "https://f5daacb0-b4fa-4141-8108-44dfb00c002e.frame.claudeusercontent.com/_f/1796806250-7e4f/?__frame_v=manifest.1f7d14fee8b45cad.json"
+          url = "https://f5daacb0-b4fa-4141-8108-44dfb00c002e.frame.claudeusercontent.com/_f/1796814656-9bb3/?__frame_v=manifest.1f7d14fee8b45cad.json"
           req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
           page = urllib.request.urlopen(req, timeout=60).read().decode("utf-8")
           start = page.index("<title>")
@@ -24,7 +24,7 @@ jobs:
                   '<style>:root{color-scheme:light}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>'
                   '</head><body>\n')
           html = head + page[start:]
-          assert "Single-Phase Liquid Cooling Technical Handbook" in html and "REV</span>r01" in html
+          assert "Single-Phase Liquid Cooling Technical Handbook" in html and "REV</span>r01" in html and "The energy balance, pictured" in html
           open("handbook.html", "w", encoding="utf-8").write(html)
           print("handbook.html", len(html), "characters")
           PY
@@ -33,5 +33,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add handbook.html
-          git diff --cached --quiet || git commit -m "Update handbook.html (revision r01)"
+          git diff --cached --quiet || git commit -m "Update handbook.html (r01 with equation diagrams and background sections)"
           git push
